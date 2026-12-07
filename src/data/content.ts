@@ -99,9 +99,9 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     id: "online",
     tag: "Siap Cuan",
-    title: "Web Online, Chat Siap Masuk",
+    title: "Web Online",
     description:
-      "Website langsung aktif di link pilihanmu. Pengunjung tinggal klik tombol, pesan rapi langsung masuk ke HP kamu.",
+      "Website langsung aktif di link pilihanmu.",
     image: "/images/step-3-launch.jpg",
     imageAlt: "Ilustrasi ponsel menerima banyak notifikasi chat WhatsApp dan bintang perayaan",
   },
