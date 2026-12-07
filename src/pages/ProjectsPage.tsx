@@ -265,32 +265,23 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
 
   return (
     <div className="pt-3 sm:pt-4 space-y-6 sm:space-y-8">
-      {/* Electric Violet Page Header Banner */}
-      <section className="relative rounded-[24px] md:rounded-[32px] bg-[#6838F5] text-white p-5 sm:p-8 md:p-10 lg:p-12 overflow-hidden shadow-[0_20px_50px_-20px_rgba(104,56,245,0.45)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#A200FF]/45 blur-2xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-[#FF56A8]/30 blur-2xl"
-        />
-
-        <div className="relative z-10">
+      {/* Minimalist White Page Header Banner */}
+      <section className="rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 p-5 sm:p-8 md:p-10 lg:p-12 shadow-[0_12px_36px_-22px_rgba(20,20,24,0.12)]">
+        <div>
           <button
             type="button"
             onClick={() => onNavigate("/")}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-white/14 hover:bg-white/22 text-white px-4 py-2 rounded-full transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-[#F8F8FB] hover:bg-[#EFEFF5] text-[#141418] border border-[#141418]/10 px-4 py-2 rounded-full transition-colors cursor-pointer"
           >
             <ArrowLeft size={15} weight="bold" />
             <span>Kembali ke Beranda</span>
           </button>
 
-          <h1 className="mt-5 font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight leading-[1.1] text-white max-w-2xl">
+          <h1 className="mt-5 font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight leading-[1.1] text-[#141418] max-w-2xl">
             Project &amp; Portofolio {SITE_CONFIG.brandName}
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-[54ch]">
+          <p className="mt-3 text-sm sm:text-base md:text-lg text-[#4A4A5A] leading-relaxed max-w-[54ch]">
             Kumpulan website, portal lembaga, hingga sistem peta WebGIS yang sudah tayang
             online, responsif di HP, dan siap dipakai pengunjung.
           </p>
@@ -312,15 +303,15 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                   onClick={() => setActiveFilter(tab.value)}
                   className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? "text-[#141418]"
-                      : "bg-white/14 hover:bg-white/22 text-white"
+                      ? "text-[#B8F226]"
+                      : "bg-[#F8F8FB] hover:bg-[#EFEFF5] text-[#4A4A5A] hover:text-[#141418] border border-[#141418]/8"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="projects-filter-tab"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[#B8F226]"
+                      className="absolute inset-0 rounded-full bg-[#141418]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>

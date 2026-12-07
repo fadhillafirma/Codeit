@@ -86,12 +86,12 @@ export function HeroSection() {
 
             <div className="relative z-10 mt-auto pt-28 sm:pt-36 lg:pt-0">
               <h1 className="font-display font-bold text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.1] sm:leading-[1.08] tracking-tight text-white">
-                Website Seru yang Bikin Chat WA Ramai.
+                Website Apapun yang Kamu Mau, Kami Bikin Jadi Beda Kelas.
               </h1>
 
               <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-white/95 leading-relaxed max-w-[46ch]">
-                Dari website promosi yang langsung nyambung ke WhatsApp sampai sistem CRM dan
-                ERP untuk merapikan operasional bisnismu.
+                Mulai dari landing page, web profil, katalog, hingga sistem CRM, ERP, dan
+                WebGIS custom. Ceritakan idemu, kami wujudkan sampai online.
               </p>
             </div>
           </motion.div>
