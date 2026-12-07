@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "motion/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { PROCESS_STEPS } from "../data/content";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -71,12 +72,12 @@ export function StepsSection() {
         </p>
       </div>
 
-      {/* 3 Step Cards */}
-      <div className="relative z-10 mt-7 sm:mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+      {/* 3 Step Cards (Horizontal Snap Carousel on Mobile, 3-Col Grid on Desktop) */}
+      <div className="relative z-10 mt-7 sm:mt-10 md:mt-12 flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
         {PROCESS_STEPS.map((step, index) => (
           <article
             key={step.id}
-            className="step-card bg-white text-[#141418] rounded-[20px] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
+            className="step-card w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-white text-[#141418] rounded-[20px] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
@@ -107,6 +108,11 @@ export function StepsSection() {
           </article>
         ))}
       </div>
+
+      <p className="relative z-10 md:hidden mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-white/85">
+        <span>Geser untuk lihat langkah berikutnya</span>
+        <ArrowRight size={13} weight="bold" />
+      </p>
     </section>
   );
 }

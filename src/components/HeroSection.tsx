@@ -25,14 +25,14 @@ export function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="pt-4 sm:pt-5 md:pt-5 pb-2 md:pb-4 lg:min-h-[min(760px,calc(100dvh-96px))] flex items-stretch"
+      className="pt-3 sm:pt-4 md:pt-5 pb-2 md:pb-4 lg:min-h-[min(760px,calc(100dvh-96px))] flex items-stretch"
     >
-      <div className="relative w-full rounded-[24px] md:rounded-[32px] bg-[#FF5EAD] overflow-hidden shadow-[0_20px_60px_-20px_rgba(255,86,168,0.45)] flex flex-col justify-between p-4 sm:p-6 md:p-10 lg:p-12">
-        {/* Decorative background mascot & subtle gradient scrim */}
+      <div className="relative w-full flex flex-col gap-3.5 lg:gap-0 lg:justify-between lg:rounded-[32px] lg:bg-[#FF5EAD] lg:overflow-hidden lg:shadow-[0_20px_60px_-20px_rgba(255,86,168,0.45)] lg:p-12">
+        {/* Desktop background mascot & subtle gradient scrim */}
         <motion.div
           aria-hidden="true"
           style={reduceMotion ? undefined : { y: mascotY, scale: mascotScale }}
-          className="pointer-events-none select-none rounded-2xl lg:rounded-none h-[220px] sm:h-[280px] lg:h-auto lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] lg:[mask-image:linear-gradient(to_right,black_0%,black_74%,transparent_100%)] flex items-center justify-center overflow-hidden"
+          className="hidden lg:flex pointer-events-none select-none lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] lg:[mask-image:linear-gradient(to_right,black_0%,black_74%,transparent_100%)] items-center justify-center overflow-hidden"
         >
           <img
             src="/images/hero-mascot.jpg"
@@ -41,44 +41,59 @@ export function HeroSection() {
           />
         </motion.div>
 
-        {/* Floating accent sparkles with differential scroll depth */}
+        {/* Floating accent sparkles with differential scroll depth (Desktop) */}
         <motion.div
           aria-hidden="true"
           style={reduceMotion ? undefined : { y: sparkY }}
-          className="hidden md:flex pointer-events-none absolute top-8 left-8 items-center gap-2"
+          className="hidden lg:flex pointer-events-none absolute top-8 left-8 items-center gap-2"
         >
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#B8F226] text-[#141418] shadow-sm">
             <Sparkle size={18} weight="fill" />
           </span>
         </motion.div>
 
-        {/* Bottom contrast scrim so mascot at top stays bright on mobile while white copy stays crisp */}
+        {/* Desktop bottom contrast scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[calc(100%-210px)] sm:h-[calc(100%-270px)] lg:h-[68%] bg-gradient-to-t from-[#9E1159] via-[#C71E74]/85 to-transparent"
+          className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 lg:h-[68%] bg-gradient-to-t from-[#9E1159] via-[#C71E74]/85 to-transparent"
         />
 
         {/* Foreground Content Grid */}
-        <div className="relative z-10 mt-4 lg:mt-auto grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-end pt-1 md:pt-6">
-          {/* Left Copy Block */}
+        <div className="relative z-10 lg:mt-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-10 items-end lg:pt-6">
+          {/* Left Copy Block (Standalone Pink Poster on Mobile, Transparent Grid Column on Desktop) */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 text-white pb-1"
+            className="relative rounded-[26px] bg-[#FF5EAD] overflow-hidden min-h-[390px] sm:min-h-[430px] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_45px_-18px_rgba(255,86,168,0.45)] lg:static lg:rounded-none lg:bg-transparent lg:overflow-visible lg:min-h-0 lg:p-0 lg:shadow-none lg:col-span-6 lg:block text-white lg:pb-1"
           >
-            <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#141418] text-[#B8F226] px-3 sm:px-3.5 py-1.5 rounded-full mb-3 sm:mb-4">
+            {/* Mobile-only Full-Bleed Mascot Backdrop + Contrast Scrim */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden pointer-events-none select-none absolute inset-0"
+            >
+              <img
+                src="/images/hero-mascot.jpg"
+                alt=""
+                className="w-full h-full object-cover object-[center_20%] opacity-95"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#9E1159] via-[#C71E74]/80 to-transparent" />
+            </div>
+
+            <span className="relative z-10 self-start inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#141418] text-[#B8F226] px-3 sm:px-3.5 py-1.5 rounded-full lg:mb-4">
               Jasa Website, CRM &amp; ERP
             </span>
 
-            <h1 className="font-display font-bold text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.1] sm:leading-[1.08] tracking-tight text-white">
-              Website Seru yang Bikin Chat WA Ramai.
-            </h1>
+            <div className="relative z-10 mt-auto pt-28 sm:pt-36 lg:pt-0">
+              <h1 className="font-display font-bold text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.1] sm:leading-[1.08] tracking-tight text-white">
+                Website Seru yang Bikin Chat WA Ramai.
+              </h1>
 
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-white/95 leading-relaxed max-w-[46ch]">
-              Dari website promosi yang langsung nyambung ke WhatsApp sampai sistem CRM dan
-              ERP untuk merapikan operasional bisnismu.
-            </p>
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-white/95 leading-relaxed max-w-[46ch]">
+                Dari website promosi yang langsung nyambung ke WhatsApp sampai sistem CRM dan
+                ERP untuk merapikan operasional bisnismu.
+              </p>
+            </div>
           </motion.div>
 
           {/* Right Interactive Selector Card (Blastup-inspired) */}
@@ -86,7 +101,7 @@ export function HeroSection() {
             initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 w-full max-w-[560px] lg:ml-auto bg-white rounded-[20px] sm:rounded-[24px] p-4 sm:p-5 md:p-6 shadow-[0_24px_60px_-15px_rgba(20,20,24,0.28)] border border-[#141418]/8 text-[#141418]"
+            className="lg:col-span-6 w-full max-w-[560px] mx-auto lg:mr-0 lg:ml-auto bg-white rounded-[24px] p-4 sm:p-5 md:p-6 shadow-[0_14px_35px_-16px_rgba(20,20,24,0.14)] lg:shadow-[0_24px_60px_-15px_rgba(20,20,24,0.28)] border border-[#141418]/8 text-[#141418]"
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5 sm:mb-4">
               <p className="font-display font-bold text-[15px] sm:text-base md:text-lg text-[#141418] leading-snug">

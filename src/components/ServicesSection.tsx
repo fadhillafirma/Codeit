@@ -44,9 +44,10 @@ export function ServicesSection() {
           </div>
         </div>
 
-        {/* Right Balanced 2x2 Grid (4 Services: Landing, Profil, Katalog WA, CRM & ERP) */}
-        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SERVICE_PACKAGES.map((pkg, index) => {
+        {/* Right Balanced 2x2 Grid on Desktop / Horizontal Snap Carousel on Mobile */}
+        <div className="lg:col-span-8">
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:-mx-6 sm:px-6 gap-3.5 pb-2 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+            {SERVICE_PACKAGES.map((pkg, index) => {
             const isViolet = pkg.accent === "violet";
             const isLime = pkg.accent === "lime";
             const isDark = pkg.accent === "dark";
@@ -92,15 +93,15 @@ export function ServicesSection() {
             return (
               <motion.article
                 key={pkg.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{
                   duration: 0.5,
                   delay: index * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`rounded-[22px] sm:rounded-[24px] border p-5 sm:p-6 md:p-7 shadow-[0_14px_34px_-18px_rgba(20,20,24,0.16)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1 ${cardColors}`}
+                className={`w-[84vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none rounded-[22px] sm:rounded-[24px] border p-5 sm:p-6 md:p-7 shadow-[0_14px_34px_-18px_rgba(20,20,24,0.16)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1 ${cardColors}`}
               >
                 <div>
                   <span
@@ -153,6 +154,12 @@ export function ServicesSection() {
               </motion.article>
             );
           })}
+          </div>
+
+          <p className="md:hidden mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4A4A5A]">
+            <span>Geser untuk lihat 4 layanan (termasuk CRM &amp; ERP)</span>
+            <ArrowRight size={13} weight="bold" />
+          </p>
         </div>
       </div>
     </section>

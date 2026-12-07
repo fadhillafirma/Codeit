@@ -33,16 +33,16 @@ export function FaqSection() {
           return (
             <div
               key={item.id}
-              className="relative bg-white text-[#141418] rounded-[20px] p-4 sm:p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
+              className="relative bg-white text-[#141418] rounded-[24px] md:rounded-[20px] p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
             >
               {/* Signature Top-Right Question Badge */}
               <motion.span
                 aria-hidden="true"
                 animate={reduceMotion ? undefined : { rotate: isOpen ? 18 : 0 }}
                 transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                className="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#141418] text-[#B8F226] inline-flex items-center justify-center shadow-md"
+                className="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-[#141418] text-[#B8F226] inline-flex items-center justify-center shadow-md"
               >
-                <Question size={16} weight="bold" />
+                <Question size={17} weight="bold" />
               </motion.span>
 
               <button
@@ -51,7 +51,7 @@ export function FaqSection() {
                 onClick={() => toggleItem(item.id)}
                 className="w-full text-left flex items-start justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] rounded-xl"
               >
-                <span className="font-display font-bold text-[15px] sm:text-base md:text-lg leading-snug text-[#141418] pr-2">
+                <span className="font-display font-bold text-base md:text-lg leading-snug text-[#141418] pr-2">
                   {item.question}
                 </span>
                 <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#F8F8FB] text-[#141418] shrink-0 mt-0.5">
@@ -62,6 +62,16 @@ export function FaqSection() {
                   )}
                 </span>
               </button>
+
+              {!isOpen && (
+                <button
+                  type="button"
+                  onClick={() => toggleItem(item.id)}
+                  className="md:hidden mt-3 text-xs font-bold text-[#6838F5] cursor-pointer"
+                >
+                  + Lihat jawaban
+                </button>
+              )}
 
               <AnimatePresence initial={false}>
                 {isOpen && (
@@ -75,6 +85,13 @@ export function FaqSection() {
                     <p className="pt-3.5 text-sm md:text-[15px] text-[#4A4A5A] leading-relaxed">
                       {item.answer}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(item.id)}
+                      className="md:hidden mt-3 text-xs font-bold text-[#6838F5] cursor-pointer"
+                    >
+                      - Tutup
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>

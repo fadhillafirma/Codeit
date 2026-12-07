@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ChatCircleDots, Lightning, Palette } from "@phosphor-icons/react";
+import { ArrowRight, ChatCircleDots, Lightning, Palette } from "@phosphor-icons/react";
 import { WHY_CARDS } from "../data/content";
 
 export function WhyUsSection() {
@@ -28,7 +28,7 @@ export function WhyUsSection() {
         </p>
       </div>
 
-      <div className="mt-7 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+      <div className="mt-7 sm:mt-10 flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
         {WHY_CARDS.map((card, index) => {
           const themeClasses =
             card.theme === "pink"
@@ -50,16 +50,16 @@ export function WhyUsSection() {
           return (
             <motion.article
               key={card.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
               whileHover={reduceMotion ? undefined : { y: -6, transition: { type: "spring", stiffness: 280, damping: 20 } }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`rounded-[22px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-0 md:min-h-[270px] ${themeClasses}`}
+              className={`w-[82vw] max-w-[310px] shrink-0 snap-start rounded-[22px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-[250px] md:w-auto md:max-w-none md:min-h-[270px] ${themeClasses}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -88,6 +88,11 @@ export function WhyUsSection() {
           );
         })}
       </div>
+
+      <p className="md:hidden mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#4A4A5A]">
+        <span>Geser ke samping untuk lihat keunggulan lain</span>
+        <ArrowRight size={13} weight="bold" />
+      </p>
     </section>
   );
 }
