@@ -60,7 +60,7 @@ export const HERO_PACKAGES: HeroPackageOption[] = [
   {
     id: "custom",
     label: "Custom Web",
-    subLabel: "WebGIS & Portal",
+    subLabel: "",
     duration: "Diskusi Bareng",
     summary: "Butuh sistem khusus seperti Peta WebGIS, portal internal tim, atau fitur unik lainnya? Ceritakan saja ke kami.",
     waMessage:
