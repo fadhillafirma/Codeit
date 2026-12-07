@@ -248,10 +248,13 @@ export interface PortfolioGalleryItem {
   alt: string;
 }
 
+export type PortfolioFilterGroup = "lembaga" | "profil" | "webgis";
+
 export interface PortfolioProject {
   id: string;
   title: string;
   category: string;
+  filterGroup: PortfolioFilterGroup;
   url: string;
   displayUrl: string;
   image: string;
@@ -267,6 +270,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "upz-nagari-guguak",
     title: "UPZ Nagari Guguak Sijunjung",
     category: "Website Lembaga & Layanan",
+    filterGroup: "lembaga",
     url: "https://upz.nagariguguaksijunjung.id/",
     displayUrl: "upz.nagariguguaksijunjung.id",
     image: "/images/portfolio-upz.png",
@@ -285,6 +289,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "perkumpulan-galapagos",
     title: "Perkumpulan Galapagos",
     category: "Profil Yayasan & Komunitas",
+    filterGroup: "profil",
     url: "https://www.galapagos.id/",
     displayUrl: "galapagos.id",
     image: "/images/portfolio-galapagos.png",
@@ -303,6 +308,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "festival-tanam-hulu",
     title: "Festival Tanam Hulu & Peta WebGIS",
     category: "Program Konservasi & WebGIS",
+    filterGroup: "webgis",
     url: "https://www.galapagos.id/festival-tanam-hulu",
     displayUrl: "galapagos.id/festival-tanam-hulu",
     image: "/images/portfolio-fth-hero.jpg",

@@ -1,34 +1,86 @@
+import { useCallback, useEffect, useState } from "react";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { StepsSection } from "./components/StepsSection";
 import { WhatsAppShowcaseSection } from "./components/WhatsAppShowcaseSection";
-import { PortfolioSection } from "./components/PortfolioSection";
+import { PortfolioTeaserSection } from "./components/PortfolioTeaserSection";
 import { ServicesSection } from "./components/ServicesSection";
 import { WhyUsSection } from "./components/WhyUsSection";
 import { ComparisonSection } from "./components/ComparisonSection";
 import { FaqSection } from "./components/FaqSection";
 import { ClosingCtaFooter } from "./components/ClosingCtaFooter";
 import { FloatingWhatsAppButton } from "./components/FloatingWhatsAppButton";
+import { ProjectsPage } from "./pages/ProjectsPage";
+
+function normalizePath(pathname: string): string {
+  const cleaned = pathname.replace(/\/+$/, "");
+  return cleaned === "/projects" ? "/projects" : "/";
+}
 
 export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const navigate = useCallback((path: string, hash?: string) => {
+    const targetPath = normalizePath(path);
+    const targetUrl = hash ? `${targetPath}#${hash}` : targetPath;
+
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, "", targetUrl);
+    }
+
+    setCurrentPath(targetPath);
+
+    if (targetPath === "/projects") {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      return;
+    }
+
+    if (hash) {
+      window.setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F8F8FB] text-[#141418] overflow-x-clip">
       <ScrollProgressBar />
-      <Navbar />
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
 
       <main className="max-w-[1600px] mx-auto px-5 sm:px-6 md:px-8 lg:px-10 space-y-7 sm:space-y-9 md:space-y-12">
-        <HeroSection />
-        <StepsSection />
-        <WhatsAppShowcaseSection />
-        <PortfolioSection />
-        <ServicesSection />
-        <WhyUsSection />
-        <ComparisonSection />
-        <FaqSection />
+        {currentPath === "/projects" ? (
+          <ProjectsPage onNavigate={navigate} />
+        ) : (
+          <>
+            <HeroSection />
+            <StepsSection />
+            <WhatsAppShowcaseSection />
+            <PortfolioTeaserSection onOpenProjects={() => navigate("/projects")} />
+            <ServicesSection />
+            <WhyUsSection />
+            <ComparisonSection />
+            <FaqSection />
+          </>
+        )}
       </main>
 
-      <ClosingCtaFooter />
+      <ClosingCtaFooter onNavigate={navigate} />
       <FloatingWhatsAppButton />
     </div>
   );

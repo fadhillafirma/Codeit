@@ -3,14 +3,19 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { List, WhatsappLogo, X } from "@phosphor-icons/react";
 import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 
-const NAV_LINKS = [
-  { label: "Cara Kerja", href: "#cara-kerja" },
-  { label: "Portofolio", href: "#portofolio" },
-  { label: "Layanan", href: "#paket" },
-  { label: "FAQ", href: "#faq" },
+interface NavbarProps {
+  currentPath: string;
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+const NAV_ITEMS = [
+  { label: "Cara Kerja", path: "/", hash: "cara-kerja" },
+  { label: "Project", path: "/projects" },
+  { label: "Layanan", path: "/", hash: "paket" },
+  { label: "FAQ", path: "/", hash: "faq" },
 ];
 
-export function Navbar() {
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
@@ -18,12 +23,23 @@ export function Navbar() {
     `Halo ${SITE_CONFIG.brandName}! Saya mau konsultasi pembuatan website yang terintegrasi chat WhatsApp untuk bisnis saya.`
   );
 
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string
+  ) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(path, hash);
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full bg-[#F8F8FB]/90 backdrop-blur-md border-b border-[#141418]/6">
       <div className="max-w-[1600px] mx-auto px-5 sm:px-6 md:px-8 lg:px-10 h-[64px] md:h-[72px] flex items-center justify-between gap-3">
         {/* Left Brand Logo */}
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => handleLinkClick(e, "/")}
           className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] rounded-xl pr-1"
         >
           <img
@@ -39,15 +55,24 @@ export function Navbar() {
 
         {/* Center Navigation Links (Desktop) */}
         <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-[#4A4A5A] hover:text-[#141418] transition-colors whitespace-nowrap"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.path === "/projects" && currentPath === "/projects";
+            const href = item.hash ? `/#${item.hash}` : item.path;
+            return (
+              <a
+                key={item.label}
+                href={href}
+                onClick={(e) => handleLinkClick(e, item.path, item.hash)}
+                className={`text-sm font-semibold transition-colors whitespace-nowrap ${
+                  isActive
+                    ? "text-[#6838F5] font-bold"
+                    : "text-[#4A4A5A] hover:text-[#141418]"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Primary CTA & Mobile Menu Toggle */}
@@ -86,16 +111,24 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
             className="lg:hidden border-t border-[#141418]/8 bg-white px-4 py-4 flex flex-col gap-2 shadow-lg"
           >
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-4 py-3 rounded-2xl text-base font-semibold text-[#141418] hover:bg-[#F8F8FB] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = item.path === "/projects" && currentPath === "/projects";
+              const href = item.hash ? `/#${item.hash}` : item.path;
+              return (
+                <a
+                  key={item.label}
+                  href={href}
+                  onClick={(e) => handleLinkClick(e, item.path, item.hash)}
+                  className={`px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${
+                    isActive
+                      ? "bg-[#EFEAFF] text-[#6838F5]"
+                      : "text-[#141418] hover:bg-[#F8F8FB]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
               href={generalWaUrl}
               target="_blank"

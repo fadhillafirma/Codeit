@@ -2,8 +2,21 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, EnvelopeSimple, InstagramLogo, WhatsappLogo } from "@phosphor-icons/react";
 import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 
-export function ClosingCtaFooter() {
+interface ClosingCtaFooterProps {
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
   const reduceMotion = useReducedMotion();
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string
+  ) => {
+    e.preventDefault();
+    onNavigate(path, hash);
+  };
 
   const generalWaUrl = buildWhatsAppUrl(
     `Halo ${SITE_CONFIG.brandName}! Saya siap konsultasi pembuatan website untuk usaha saya.`
@@ -81,27 +94,47 @@ export function ClosingCtaFooter() {
             <p className="font-display font-bold text-sm text-white mb-3">Navigasi</p>
             <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <a href="#cara-kerja" className="hover:text-[#B8F226] transition-colors">
+                <a
+                  href="/#cara-kerja"
+                  onClick={(e) => handleLinkClick(e, "/", "cara-kerja")}
+                  className="hover:text-[#B8F226] transition-colors"
+                >
                   Cara Kerja
                 </a>
               </li>
               <li>
-                <a href="#portofolio" className="hover:text-[#B8F226] transition-colors">
-                  Portofolio
+                <a
+                  href="/projects"
+                  onClick={(e) => handleLinkClick(e, "/projects")}
+                  className="hover:text-[#B8F226] transition-colors"
+                >
+                  Project &amp; Portofolio
                 </a>
               </li>
               <li>
-                <a href="#konsultasi-wa" className="hover:text-[#B8F226] transition-colors">
+                <a
+                  href="/#konsultasi-wa"
+                  onClick={(e) => handleLinkClick(e, "/", "konsultasi-wa")}
+                  className="hover:text-[#B8F226] transition-colors"
+                >
                   Konsultasi WA
                 </a>
               </li>
               <li>
-                <a href="#paket" className="hover:text-[#B8F226] transition-colors">
+                <a
+                  href="/#paket"
+                  onClick={(e) => handleLinkClick(e, "/", "paket")}
+                  className="hover:text-[#B8F226] transition-colors"
+                >
                   Pilihan Layanan
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-[#B8F226] transition-colors">
+                <a
+                  href="/#faq"
+                  onClick={(e) => handleLinkClick(e, "/", "faq")}
+                  className="hover:text-[#B8F226] transition-colors"
+                >
                   Tanya Jawab
                 </a>
               </li>
