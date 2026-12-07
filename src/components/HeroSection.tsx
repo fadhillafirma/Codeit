@@ -68,7 +68,7 @@ export function HeroSection() {
             className="lg:col-span-6 text-white pb-1"
           >
             <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#141418] text-[#B8F226] px-3 sm:px-3.5 py-1.5 rounded-full mb-3 sm:mb-4">
-              Jasa Website + WhatsApp
+              Jasa Website, CRM &amp; ERP
             </span>
 
             <h1 className="font-display font-bold text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.1] sm:leading-[1.08] tracking-tight text-white">
@@ -76,8 +76,8 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-white/95 leading-relaxed max-w-[46ch]">
-              Bukan sekadar pajangan online. Kami buatkan website ramah HP dengan tombol
-              WhatsApp pintar agar calon pembeli langsung chat kamu.
+              Dari website promosi yang langsung nyambung ke WhatsApp sampai sistem CRM dan
+              ERP untuk merapikan operasional bisnismu.
             </p>
           </motion.div>
 
@@ -90,7 +90,7 @@ export function HeroSection() {
           >
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5 sm:mb-4">
               <p className="font-display font-bold text-[15px] sm:text-base md:text-lg text-[#141418] leading-snug">
-                Pilih jenis website yang kamu butuhkan
+                Pilih website atau sistem yang kamu butuhkan
               </p>
               <span className="self-start sm:self-auto inline-flex items-center gap-1 text-xs font-semibold text-[#4A4A5A] bg-[#F8F8FB] px-2.5 py-1 rounded-full shrink-0">
                 <Clock size={14} weight="bold" className="text-[#6838F5]" />
@@ -148,7 +148,7 @@ export function HeroSection() {
                           isSelected ? "text-[#B8F226]" : "text-[#4A4A5A]"
                         }`}
                       >
-                        {pkg.price}
+                        {pkg.subLabel}
                       </span>
                     </span>
                   </button>
@@ -172,7 +172,7 @@ export function HeroSection() {
               className="mt-4 w-full inline-flex items-center justify-center gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm md:text-base py-3.5 px-6 rounded-full transition-transform active:scale-[0.98] whitespace-nowrap"
             >
               <WhatsappLogo size={20} weight="fill" className="text-[#B8F226] shrink-0" />
-              <span>Pesan Paket Ini</span>
+              <span>Tanya Layanan Ini</span>
               <ArrowRight size={18} weight="bold" className="shrink-0" />
             </a>
           </motion.div>

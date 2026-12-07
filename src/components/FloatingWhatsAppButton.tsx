@@ -5,16 +5,16 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 
 const QUICK_TOPICS = [
   {
-    label: "Tanya Paket & Harga",
-    message: `Halo ${SITE_CONFIG.brandName}! Boleh info detail paket pembuatan website + integrasi WhatsApp?`,
+    label: "Tanya Layanan & Estimasi",
+    message: `Halo ${SITE_CONFIG.brandName}! Boleh info detail pembuatan website + integrasi WhatsApp beserta estimasinya?`,
   },
   {
-    label: "Konsultasi Ide Website",
-    message: `Halo ${SITE_CONFIG.brandName}! Saya mau konsultasi dulu konsep website yang pas buat usaha saya.`,
+    label: "Konsultasi Sistem CRM / ERP",
+    message: `Halo ${SITE_CONFIG.brandName}! Saya ingin konsultasi pembuatan sistem CRM atau ERP custom untuk operasional usaha saya.`,
   },
   {
     label: "Tanya Estimasi Waktu Jadi",
-    message: `Halo ${SITE_CONFIG.brandName}! Kalau pesan minggu ini, kira-kira berapa hari website saya bisa online?`,
+    message: `Halo ${SITE_CONFIG.brandName}! Kalau mulai diskusi minggu ini, kira-kira berapa lama pengerjaan website atau sistemnya?`,
   },
 ];
 

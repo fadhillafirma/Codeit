@@ -97,7 +97,7 @@ export function ClosingCtaFooter() {
               </li>
               <li>
                 <a href="#paket" className="hover:text-[#B8F226] transition-colors">
-                  Pilihan Paket
+                  Pilihan Layanan
                 </a>
               </li>
               <li>

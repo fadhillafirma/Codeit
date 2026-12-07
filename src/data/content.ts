@@ -2,7 +2,7 @@ export interface HeroPackageOption {
   id: string;
   label: string;
   badge?: string;
-  price: string;
+  subLabel: string;
   duration: string;
   summary: string;
   waMessage: string;
@@ -13,57 +13,58 @@ export const HERO_PACKAGES: HeroPackageOption[] = [
     id: "landing",
     label: "Landing Page",
     badge: "Favorit",
-    price: "Rp 750 rb",
+    subLabel: "Fokus Promosi",
     duration: "3 - 4 hari jadi",
-    summary: "Satu halaman fokus promosi + tombol chat WA otomatis biar iklan dan bio makin cuan.",
+    summary: "Satu halaman fokus promosi + tombol chat WA otomatis biar iklan dan link di bio makin maksimal.",
     waMessage:
-      "Halo Codeit! Saya tertarik buat *Landing Page* (mulai Rp 750 rb) yang terintegrasi chat WhatsApp. Boleh konsultasi dulu?",
+      "Halo Codeit! Saya tertarik buat *Landing Page* yang terintegrasi chat WhatsApp. Boleh konsultasi kebutuhan & estimasinya dulu?",
   },
   {
     id: "profil",
     label: "Web Profil",
-    price: "Rp 1,4 jt",
+    subLabel: "Bisnis & Lembaga",
     duration: "5 - 7 hari jadi",
-    summary: "Website resmi multi-bagian biar bisnismu kelihatan profesional dan gampang dipercaya.",
+    summary: "Website resmi multi-bagian biar usaha, yayasan, atau instansimu tampil profesional dan terpercaya.",
     waMessage:
-      "Halo Codeit! Saya ingin bikin *Website Profil Bisnis* (mulai Rp 1,4 jt) dengan tombol WhatsApp pintar. Bisa bantu jelaskan detailnya?",
+      "Halo Codeit! Saya ingin bikin *Website Profil Bisnis / Lembaga* dengan tombol WhatsApp pintar. Bisa bantu jelaskan detailnya?",
   },
   {
     id: "katalog",
     label: "Katalog WA",
-    badge: "Lariss",
-    price: "Rp 1,9 jt",
+    badge: "Populer",
+    subLabel: "Order ke WA",
     duration: "6 - 8 hari jadi",
-    summary: "Etalase produk lengkap dengan tombol pesan per item yang langsung ngirim format order ke WA.",
+    summary: "Etalase produk lengkap dengan tombol pesan per item yang langsung kirim format order ke WhatsApp.",
     waMessage:
-      "Halo Codeit! Saya mau buat *Website Katalog + Order WA* (mulai Rp 1,9 jt) untuk jualan produk saya. Boleh lihat contohnya?",
+      "Halo Codeit! Saya mau buat *Website Katalog + Order WA* untuk jualan produk saya. Boleh diskusi konsepnya?",
   },
   {
-    id: "event",
-    label: "Web Event",
-    price: "Rp 850 rb",
-    duration: "3 - 5 hari jadi",
-    summary: "Halaman khusus promo, workshop, atau launching produk dengan daftar cepat ke WhatsApp.",
+    id: "crm",
+    label: "Sistem CRM",
+    badge: "Bisnis",
+    subLabel: "Kelola Pelanggan",
+    duration: "Sesuai Modul",
+    summary: "Pantau data prospek masuk, riwayat chat pelanggan, dan jadwal follow-up tim sales dalam satu tempat rapi.",
     waMessage:
-      "Halo Codeit! Saya butuh *Website Event / Promo* (mulai Rp 850 rb) yang langsung arahkan peserta daftar lewat WhatsApp.",
+      "Halo Codeit! Saya tertarik konsultasi pembuatan *Sistem CRM* yang terhubung ke alur chat WhatsApp bisnis saya.",
   },
   {
-    id: "portofolio",
-    label: "Portofolio",
-    price: "Rp 950 rb",
-    duration: "4 - 5 hari jadi",
-    summary: "Tampilkan hasil karya terbaikmu secara visual dan ajak calon klien langsung chat buat booking.",
+    id: "erp",
+    label: "Sistem ERP",
+    subLabel: "Operasional Usaha",
+    duration: "Sesuai Modul",
+    summary: "Rapikan operasional dari stok gudang, pencatatan transaksi, keuangan, sampai laporan tim dalam satu sistem.",
     waMessage:
-      "Halo Codeit! Saya tertarik bikin *Website Portofolio* (mulai Rp 950 rb) plus tombol booking ke WhatsApp.",
+      "Halo Codeit! Saya ingin diskusi pembuatan *Sistem ERP* custom untuk merapikan operasional usaha saya.",
   },
   {
     id: "custom",
     label: "Custom Web",
-    price: "Sesuai Brief",
-    duration: "Diskusi bareng",
-    summary: "Punya ide fitur unik atau alur chat khusus? Ceritakan saja kebutuhanmu via WhatsApp.",
+    subLabel: "WebGIS & Portal",
+    duration: "Diskusi Bareng",
+    summary: "Butuh sistem khusus seperti Peta WebGIS, portal internal tim, atau fitur unik lainnya? Ceritakan saja ke kami.",
     waMessage:
-      "Halo Codeit! Saya punya kebutuhan *Custom Website* dengan integrasi WhatsApp khusus. Boleh diskusi bareng tim?",
+      "Halo Codeit! Saya punya kebutuhan *Custom Website / Web App* khusus. Boleh diskusi bareng tim?",
   },
 ];
 
@@ -110,9 +111,9 @@ export interface ServicePackage {
   id: string;
   name: string;
   subtitle: string;
-  price: string;
+  idealFor: string;
   note: string;
-  accent: "white" | "violet" | "lime";
+  accent: "white" | "violet" | "lime" | "dark";
   features: string[];
   waMessage: string;
 }
@@ -120,54 +121,71 @@ export interface ServicePackage {
 export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: "landing",
-    name: "Paket Mulai Cepat",
-    subtitle: "Cocok untuk promo jasa, iklan Instagram/TikTok, dan link di bio.",
-    price: "Rp 750.000",
-    note: "Sekali bayar, terima beres",
+    name: "Landing Page Promosi",
+    subtitle: "Cocok untuk promo jasa, iklan Instagram/TikTok, dan link utama di bio.",
+    idealFor: "Iklan Sosmed & Kampanye Promo",
+    note: "Cepat Tayang",
     accent: "white",
     features: [
       "1 halaman penuh desain custom sesuai warna brand",
       "Tombol chat WhatsApp pintar dengan pesan otomatis",
-      "Gratis copywriting ringan biar penjelasan mudah dibaca",
-      "Tampilan ngebut dan rapi di layar HP maupun laptop",
-      "Bonus bantu sambung domain .com / .id pilihanmu",
+      "Dibantu susun kalimat promosi agar mudah dimengerti",
+      "Tampilan ringan dan rapi di layar HP maupun laptop",
+      "Dibantu sambung domain .com / .id pilihanmu",
     ],
     waMessage:
-      "Halo Codeit! Saya mau ambil *Paket Mulai Cepat (Rp 750.000)* untuk website promosi bisnis saya. Boleh mulai konsultasi?",
+      "Halo Codeit! Saya mau konsultasi pembuatan *Landing Page Promosi* untuk bisnis saya. Boleh tanya detail & estimasinya?",
   },
   {
     id: "profil",
-    name: "Paket Bisnis Dipercaya",
-    subtitle: "Pas untuk usaha jasa, klinik, konsultan, atau brand yang mau tampil bonafid.",
-    price: "Rp 1.400.000",
-    note: "Paling sering dipilih UMKM",
+    name: "Website Profil & Lembaga",
+    subtitle: "Pas untuk perusahaan, yayasan, instansi, atau brand yang mau tampil bonafid.",
+    idealFor: "Perusahaan, Yayasan & Instansi",
+    note: "Paling Sering Dipilih",
     accent: "violet",
     features: [
-      "Hingga 5 bagian/halaman lengkap (Profil, Layanan, Galeri, FAQ)",
-      "Multi-tombol WhatsApp berbeda di setiap layanan",
-      "Integrasi Google Maps, Instagram, dan tombol telepon",
+      "Multi-halaman lengkap (Profil, Layanan, Berita, Galeri, FAQ)",
+      "Multi-tombol WhatsApp sesuai bagian layanan",
+      "Integrasi Google Maps, media sosial, dan kontak cepat",
       "Animasi scroll halus yang nyaman dibaca pengunjung",
-      "Gratis revisi desain 2x sampai kamu benar-benar sreg",
+      "Gratis revisi desain sampai tampilan benar-benar pas",
     ],
     waMessage:
-      "Halo Codeit! Saya tertarik dengan *Paket Bisnis Dipercaya (Rp 1.400.000)*. Boleh diskusi konsep website untuk usaha saya?",
+      "Halo Codeit! Saya tertarik membuat *Website Profil & Lembaga*. Boleh diskusi konsep dan estimasinya untuk organisasi/usaha saya?",
   },
   {
     id: "katalog",
-    name: "Paket Katalog + Order WA",
-    subtitle: "Bikin pelanggan pilih barang di web dan kirim list order langsung ke WhatsApp.",
-    price: "Rp 1.900.000",
-    note: "Tanpa potongan komisi marketplace",
+    name: "Katalog Produk + Order WA",
+    subtitle: "Bikin pelanggan pilih barang di web dan kirim rincian pesanan langsung ke WhatsApp.",
+    idealFor: "UMKM, Kuliner & Toko Retail",
+    note: "Jualan Tanpa Komisi",
     accent: "lime",
     features: [
-      "Etalase produk rapi lengkap dengan foto, harga, dan varian",
+      "Etalase produk rapi lengkap dengan foto, info, dan varian",
       "Tombol Pesan via WhatsApp di setiap kartu produk",
       "Filter kategori produk biar pembeli gampang cari barang",
-      "Panduan video singkat kalau mau tambah produk baru nanti",
-      "Support penuh 30 hari setelah website resmi online",
+      "Panduan singkat kalau mau tambah produk baru nanti",
+      "Pendampingan penuh setelah website resmi online",
     ],
     waMessage:
-      "Halo Codeit! Saya mau bikin *Paket Katalog + Order WA (Rp 1.900.000)* biar pembeli bisa langsung order ke WhatsApp toko saya.",
+      "Halo Codeit! Saya mau konsultasi *Website Katalog + Order WA* biar pembeli bisa langsung pesan ke WhatsApp toko saya.",
+  },
+  {
+    id: "crm-erp",
+    name: "Sistem CRM, ERP & Web App",
+    subtitle: "Rapikan pengelolaan pelanggan, stok, transaksi, hingga laporan tim dalam satu sistem web.",
+    idealFor: "Tim Sales & Operasional Bisnis",
+    note: "Sistem Bisnis Custom",
+    accent: "dark",
+    features: [
+      "CRM custom: rekap prospek masuk, riwayat klien, dan pengingat follow-up WA",
+      "Modul ERP sesuai usaha: stok barang, pencatatan order, hingga laporan keuangan",
+      "Dashboard multi-admin, portal tim internal, atau pemantauan peta WebGIS",
+      "Akses aman lewat browser HP maupun laptop kapan saja",
+      "Fitur dirancang fleksibel mengikuti alur kerja bisnismu",
+    ],
+    waMessage:
+      "Halo Codeit! Saya ingin diskusi pembuatan *Sistem CRM / ERP / Web App* custom untuk kebutuhan operasional bisnis saya.",
   },
 ];
 
@@ -335,26 +353,26 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "domain",
-    question: "Apakah harga paket sudah termasuk nama link (.com / .id) dan hosting?",
+    question: "Apakah pembuatan sudah termasuk nama link (.com / .id) dan server hosting?",
     answer:
-      "Kami bantu pilihkan dan pasangkan domain serta hosting terbaik sesuai anggaranmu agar tidak ada biaya tersembunyi. Mau pakai domain gratis atau domain .com/.id resmi, semua dijelaskan transparan di awal.",
+      "Bisa sekalian terima beres! Kami bantu pilihkan serta pasangkan domain (.com / .id) dan server hosting sesuai kebutuhan website atau sistem CRM/ERP kamu. Semua rinciannya dijelaskan transparan saat konsultasi.",
   },
   {
     id: "durasi",
-    question: "Berapa lama proses pengerjaan sampai website bisa dipakai promosi?",
+    question: "Berapa lama proses pengerjaan sampai website atau sistem siap dipakai?",
     answer:
-      "Untuk Landing Page rata-rata 3 sampai 4 hari kerja setelah bahan terkumpul. Untuk Company Profile atau Katalog sekitar 5 sampai 8 hari kerja.",
+      "Untuk Landing Page rata-rata 3 sampai 4 hari kerja, Company Profile atau Katalog sekitar 5 sampai 8 hari kerja, sedangkan sistem custom seperti CRM dan ERP menyesuaikan ruang lingkup modul yang disepakati.",
   },
   {
     id: "revisi",
-    question: "Kalau nanti ada tulisan atau harga yang berubah, apakah bisa diedit?",
+    question: "Kalau nanti ada tulisan atau fitur yang ingin disesuaikan, apakah bisa dibantu?",
     answer:
-      "Tentu bisa! Setiap paket sudah termasuk gratis revisi sebelum launching, dan setelah online kamu tetap bisa chat kami kapan saja kalau mau update harga, foto, atau promo baru.",
+      "Tentu bisa! Setiap proyek sudah termasuk sesi revisi sebelum tayang, dan setelah online kamu tetap bisa chat tim kami kapan saja untuk update konten maupun pengembangan fitur lanjutan.",
   },
   {
     id: "tanya",
-    question: "Boleh tanya-tanya dan konsultasi dulu sebelum bayar?",
+    question: "Boleh tanya-tanya dan minta estimasi dulu sebelum mulai?",
     answer:
-      "Silakan banget. Konsultasi via WhatsApp 100% gratis tanpa kewajiban langsung order. Kami bantu hitungkan estimasi dan konsep yang paling pas dulu buat bisnismu.",
+      "Silakan banget. Konsultasi via WhatsApp 100% gratis tanpa kewajiban langsung order. Ceritakan saja kebutuhan usahamu, nanti kami bantu arahkan solusi serta estimasi yang paling pas.",
   },
 ];

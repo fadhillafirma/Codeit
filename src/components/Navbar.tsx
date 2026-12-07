@@ -6,7 +6,7 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 const NAV_LINKS = [
   { label: "Cara Kerja", href: "#cara-kerja" },
   { label: "Portofolio", href: "#portofolio" },
-  { label: "Paket", href: "#paket" },
+  { label: "Layanan", href: "#paket" },
   { label: "FAQ", href: "#faq" },
 ];
 
