@@ -23,8 +23,8 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
   );
 
   return (
-    <footer className="mt-10 sm:mt-12 md:mt-14 bg-[#141418] text-white rounded-t-[24px] sm:rounded-t-[28px] md:rounded-t-[40px] overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-6 md:px-8 lg:px-10 pt-8 sm:pt-10 md:pt-14">
+    <footer className="mt-6 sm:mt-8 md:mt-10 bg-[#141418] text-white rounded-t-[24px] sm:rounded-t-[28px] md:rounded-t-[40px] overflow-hidden">
+      <div className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-8 sm:pt-10 md:pt-14">
         {/* Closing Dark CTA Banner */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}

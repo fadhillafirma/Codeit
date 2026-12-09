@@ -61,14 +61,18 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8F8FB] text-[#141418] overflow-x-clip">
       <ScrollProgressBar />
-      <Navbar currentPath={currentPath} onNavigate={navigate} />
+      {currentPath === "/projects" && (
+        <Navbar currentPath={currentPath} onNavigate={navigate} />
+      )}
 
-      <main className="max-w-[1600px] mx-auto px-5 sm:px-6 md:px-8 lg:px-10 space-y-7 sm:space-y-9 md:space-y-12">
-        {currentPath === "/projects" ? (
+      {currentPath === "/projects" ? (
+        <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 space-y-5 sm:space-y-6 md:space-y-8">
           <ProjectsPage onNavigate={navigate} />
-        ) : (
-          <>
-            <HeroSection />
+        </main>
+      ) : (
+        <>
+          <HeroSection />
+          <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-3 sm:pt-4 md:pt-5 space-y-5 sm:space-y-6 md:space-y-8">
             <StepsSection />
             <WhatsAppShowcaseSection />
             <PortfolioTeaserSection onOpenProjects={() => navigate("/projects")} />
@@ -76,9 +80,9 @@ export default function App() {
             <WhyUsSection />
             <ComparisonSection />
             <FaqSection />
-          </>
-        )}
-      </main>
+          </main>
+        </>
+      )}
 
       <ClosingCtaFooter onNavigate={navigate} />
       <FloatingWhatsAppButton />

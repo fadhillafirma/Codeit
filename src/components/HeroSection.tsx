@@ -1,197 +1,1051 @@
-import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, Clock, Sparkle, WhatsappLogo } from "@phosphor-icons/react";
-import { HERO_PACKAGES } from "../data/content";
+import { useCallback, useEffect, useRef, useState } from "react";
+import "./codeit-hero.css";
 import { buildWhatsAppUrl } from "../config/site";
 
+const WIND_VIDEO_URL = "/videos/grass-hills.mp4";
+const HILLS_STILL_URL = "/images/grass-hills-still.jpg";
+
+type StepId = "discovery" | "qa" | "development";
+
+interface StepCoords {
+  discovery: { x: number; y: number };
+  qa: { x: number; y: number };
+  development: { x: number; y: number };
+}
+
+const INITIAL_STEPS: StepCoords = {
+  discovery: { x: 6, y: 34 },
+  qa: { x: 39, y: 12 },
+  development: { x: 39, y: 54 },
+};
+
+type VideoWithFrameCallback = HTMLVideoElement & {
+  requestVideoFrameCallback?: (
+    callback: (now: number, metadata: { mediaTime: number }) => void
+  ) => number;
+  cancelVideoFrameCallback?: (handle: number) => void;
+};
+
 export function HeroSection() {
-  const [selectedId, setSelectedId] = useState<string>(HERO_PACKAGES[0].id);
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const dashRef = useRef<HTMLDivElement>(null);
+  const planeRef = useRef<HTMLDivElement>(null);
+  const stepDiscoveryRef = useRef<HTMLDivElement>(null);
+  const stepQaRef = useRef<HTMLDivElement>(null);
+  const stepDevRef = useRef<HTMLDivElement>(null);
 
-  const selectedPkg =
-    HERO_PACKAGES.find((item) => item.id === selectedId) ?? HERO_PACKAGES[0];
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [steps, setSteps] = useState<StepCoords>(INITIAL_STEPS);
+  const [zoom, setZoom] = useState(80);
+  const [draggingId, setDraggingId] = useState<StepId | null>(null);
+  const [hintHidden, setHintHidden] = useState(false);
+  const [saveState, setSaveState] = useState<"saved" | "saving">("saved");
+  const [isLive, setIsLive] = useState(false);
+  const [connectors, setConnectors] = useState<{ qa: string; dev: string }>({
+    qa: "",
+    dev: "",
   });
 
-  const mascotY = useTransform(scrollYProgress, [0, 1], [0, 44]);
-  const mascotScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-  const sparkY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+  const saveTimerRef = useRef<number | null>(null);
+  const dragInfoRef = useRef<{
+    id: StepId;
+    startClientX: number;
+    startClientY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
+
+  const whatsappUrl = buildWhatsAppUrl(
+    "Halo CodeIt! Saya mau konsultasi pembuatan website atau sistem untuk bisnis saya."
+  );
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const recomputeConnectors = useCallback(() => {
+    const plane = planeRef.current;
+    const disc = stepDiscoveryRef.current;
+    const qa = stepQaRef.current;
+    const dev = stepDevRef.current;
+    if (!plane || !disc || !qa || !dev) return;
+
+    const scale = zoomRef.current / 80;
+    const pRect = plane.getBoundingClientRect();
+    if (pRect.width <= 0 || scale <= 0) return;
+
+    const toLocal = (rect: DOMRect) => ({
+      left: (rect.left - pRect.left) / scale,
+      right: (rect.right - pRect.left) / scale,
+      midY: (rect.top + rect.height / 2 - pRect.top) / scale,
+    });
+
+    const dBox = toLocal(disc.getBoundingClientRect());
+    const qBox = toLocal(qa.getBoundingClientRect());
+    const vBox = toLocal(dev.getBoundingClientRect());
+
+    const buildSCurve = (x1: number, y1: number, x2: number, y2: number) => {
+      const dx = Math.max(Math.abs(x2 - x1) * 0.55, 28);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+
+    setConnectors({
+      qa: buildSCurve(dBox.right, dBox.midY, qBox.left, qBox.midY),
+      dev: buildSCurve(dBox.right, dBox.midY, vBox.left, vBox.midY),
+    });
+  }, []);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(recomputeConnectors);
+    const plane = planeRef.current;
+    let observer: ResizeObserver | null = null;
+    if (plane && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(() => recomputeConnectors());
+      observer.observe(plane);
+    }
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer?.disconnect();
+    };
+  }, [steps, zoom, recomputeConnectors]);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Scoped WebGL Grass Hills Shader + Dashboard 3D Tilt Loop
+  useEffect(() => {
+    const hero = heroRef.current;
+    const canvas = canvasRef.current;
+    if (!hero || !canvas) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pointerTarget = { x: 0.5, y: 0.5 };
+    const pointerSmooth = { x: 0.5, y: 0.5 };
+    const tiltCurrent = { rx: 0, ry: 0, ly: 0 };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      pointerTarget.x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      pointerTarget.y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    };
+
+    const handlePointerLeave = () => {
+      pointerTarget.x = 0.5;
+      pointerTarget.y = 0.5;
+    };
+
+    hero.addEventListener("pointermove", handlePointerMove);
+    hero.addEventListener("pointerleave", handlePointerLeave);
+
+    const gl = canvas.getContext("webgl", {
+      alpha: true,
+      premultipliedAlpha: true,
+      antialias: true,
+    });
+
+    if (!gl) {
+      setWebglFailed(true);
+    }
+
+    const TEX_W = 1280;
+    const TEX_H = 720;
+    if (canvas.width !== TEX_W || canvas.height !== TEX_H) {
+      canvas.width = TEX_W;
+      canvas.height = TEX_H;
+    }
+
+    let program: WebGLProgram | null = null;
+    let positionBuffer: WebGLBuffer | null = null;
+    let stillTexture: WebGLTexture | null = null;
+    const cachedFrames: WebGLTexture[] = [];
+    let uTexALoc: WebGLUniformLocation | null = null;
+    let uTexBLoc: WebGLUniformLocation | null = null;
+    let uMixLoc: WebGLUniformLocation | null = null;
+    let isDisposed = false;
+
+    const createTextureFromSource = (
+      source: HTMLImageElement | HTMLCanvasElement
+    ): WebGLTexture | null => {
+      if (!gl || isDisposed) return null;
+      const tex = gl.createTexture();
+      if (!tex) return null;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      } catch {
+        gl.deleteTexture(tex);
+        return null;
+      }
+      return tex;
+    };
+
+    if (gl) {
+      const vsSource = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          vUv.y = 1.0 - vUv.y;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+      const fsSource = `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uMix;
+        varying vec2 vUv;
+        vec4 keyBlue(vec4 c) {
+          float m = max(c.r, c.g);
+          float d = c.b - m;
+          float alpha = 1.0 - smoothstep(0.05, 0.26, d);
+          float b = min(c.b, m + 0.02);
+          return vec4(vec3(c.r, c.g, b) * alpha, alpha);
+        }
+        void main() {
+          vec4 a = keyBlue(texture2D(uTexA, vUv));
+          vec4 b = keyBlue(texture2D(uTexB, vUv));
+          gl_FragColor = mix(a, b, uMix);
+        }
+      `;
+
+      const compileShader = (type: number, src: string) => {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      };
+
+      const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+      if (vs && fs) {
+        program = gl.createProgram();
+        if (program) {
+          gl.attachShader(program, vs);
+          gl.attachShader(program, fs);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            gl.deleteProgram(program);
+            program = null;
+          }
+        }
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      }
+
+      if (program) {
+        gl.useProgram(program);
+        positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+          gl.STATIC_DRAW
+        );
+        const aPosLoc = gl.getAttribLocation(program, "aPos");
+        gl.enableVertexAttribArray(aPosLoc);
+        gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
+
+        uTexALoc = gl.getUniformLocation(program, "uTexA");
+        uTexBLoc = gl.getUniformLocation(program, "uTexB");
+        uMixLoc = gl.getUniformLocation(program, "uMix");
+      } else {
+        setWebglFailed(true);
+      }
+    }
+
+    const drawShaderFrame = (texA: WebGLTexture, texB: WebGLTexture, mixAmt: number) => {
+      if (!gl || !program) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(program);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texA);
+      gl.uniform1i(uTexALoc, 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, texB);
+      gl.uniform1i(uTexBLoc, 1);
+
+      gl.uniform1f(uMixLoc, mixAmt);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    const stillImg = new Image();
+    stillImg.crossOrigin = "anonymous";
+    stillImg.onload = () => {
+      if (isDisposed) return;
+      stillTexture = createTextureFromSource(stillImg);
+      if (stillTexture && cachedFrames.length === 0) {
+        drawShaderFrame(stillTexture, stillTexture, 0);
+      }
+    };
+    stillImg.src = HILLS_STILL_URL;
+
+    let videoEl: VideoWithFrameCallback | null = null;
+    let videoCallbackHandle: number | null = null;
+    let videoFallbackRaf: number | null = null;
+    let captureCanvas: HTMLCanvasElement | null = null;
+    let captureCtx: CanvasRenderingContext2D | null = null;
+
+    if (gl && program && !reduceMotion) {
+      captureCanvas = document.createElement("canvas");
+      captureCanvas.width = TEX_W;
+      captureCanvas.height = TEX_H;
+      captureCtx = captureCanvas.getContext("2d");
+
+      const vid = document.createElement("video") as VideoWithFrameCallback;
+      vid.crossOrigin = "anonymous";
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = "auto";
+      vid.src = WIND_VIDEO_URL;
+      videoEl = vid;
+
+      let lastCaptureTime = -1;
+      let finishedCaching = false;
+
+      const captureCurrentFrame = (mediaTime: number) => {
+        if (isDisposed || finishedCaching || !captureCtx || !captureCanvas) return;
+        if (cachedFrames.length >= 52) return;
+        if (lastCaptureTime < 0 || mediaTime - lastCaptureTime >= 0.18) {
+          lastCaptureTime = mediaTime;
+          try {
+            captureCtx.drawImage(vid, 0, 0, TEX_W, TEX_H);
+            const tex = createTextureFromSource(captureCanvas);
+            if (tex) {
+              cachedFrames.push(tex);
+            }
+          } catch {
+            // Ignore transient frame copy errors before decode stabilizes
+          }
+        }
+      };
+
+      const stepCapture = () => {
+        if (isDisposed || finishedCaching) return;
+        if (vid.ended || cachedFrames.length >= 52) {
+          finishedCaching = true;
+          vid.pause();
+          return;
+        }
+        if (vid.readyState >= 2) {
+          captureCurrentFrame(vid.currentTime);
+        }
+        if (typeof vid.requestVideoFrameCallback === "function") {
+          videoCallbackHandle = vid.requestVideoFrameCallback((_now, meta) => {
+            captureCurrentFrame(meta.mediaTime);
+            stepCapture();
+          });
+        } else {
+          videoFallbackRaf = window.requestAnimationFrame(stepCapture);
+        }
+      };
+
+      vid.addEventListener("canplay", () => {
+        if (isDisposed || finishedCaching) return;
+        const playPromise = vid.play();
+        if (playPromise) {
+          playPromise.catch(() => {
+            // Browser blocked autoplay; keep still texture smoothly
+          });
+        }
+        stepCapture();
+      });
+
+      vid.addEventListener("ended", () => {
+        finishedCaching = true;
+        vid.pause();
+      });
+    }
+
+    let mainRaf = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      if (isDisposed) return;
+
+      if (!reduceMotion) {
+        pointerSmooth.x += (pointerTarget.x - pointerSmooth.x) * 0.08;
+        pointerSmooth.y += (pointerTarget.y - pointerSmooth.y) * 0.08;
+
+        const nx = (pointerSmooth.x - 0.5) * 2;
+        const ny = (pointerSmooth.y - 0.5) * 2;
+
+        // Dashboard 3D tilt (eased at 8% per frame)
+        const targetRy = nx * 4.5;
+        const targetRx = -ny * 4.0;
+        const targetLift = Math.min(0, ny) * 0.9;
+        tiltCurrent.ry += (targetRy - tiltCurrent.ry) * 0.08;
+        tiltCurrent.rx += (targetRx - tiltCurrent.rx) * 0.08;
+        tiltCurrent.ly += (targetLift - tiltCurrent.ly) * 0.08;
+
+        if (dashRef.current) {
+          dashRef.current.style.transform = `translateY(calc(${tiltCurrent.ly.toFixed(3)} * var(--u))) rotateX(${tiltCurrent.rx.toFixed(2)}deg) rotateY(${tiltCurrent.ry.toFixed(2)}deg)`;
+        }
+
+        // Grass canvas parallax (shifts up to 1.2u X, 0.5u Y against cursor)
+        const px = -nx * 1.2;
+        const py = -ny * 0.5;
+        canvas.style.transform = `translate3d(calc(${px.toFixed(3)} * var(--u)), calc(${py.toFixed(3)} * var(--u)), 0)`;
+
+        // Render WebGL grass wind frame with two-sine idle sway
+        if (gl && program) {
+          if (cachedFrames.length >= 2) {
+            const t = (now - startTime) * 0.001;
+            const idleSway =
+              0.055 * Math.sin(t * 0.72) + 0.035 * Math.sin(t * 1.19 + 1.3);
+            const pos = Math.min(1, Math.max(0, pointerSmooth.x + idleSway));
+            const scaled = pos * (cachedFrames.length - 1);
+            const idxA = Math.floor(scaled);
+            const idxB = Math.min(cachedFrames.length - 1, idxA + 1);
+            const mixAmt = scaled - idxA;
+            drawShaderFrame(cachedFrames[idxA], cachedFrames[idxB], mixAmt);
+          } else if (stillTexture) {
+            drawShaderFrame(stillTexture, stillTexture, 0);
+          }
+        }
+      } else if (gl && program && stillTexture) {
+        drawShaderFrame(stillTexture, stillTexture, 0);
+      }
+
+      if (!reduceMotion) {
+        mainRaf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    mainRaf = window.requestAnimationFrame(tick);
+
+    return () => {
+      isDisposed = true;
+      window.cancelAnimationFrame(mainRaf);
+      hero.removeEventListener("pointermove", handlePointerMove);
+      hero.removeEventListener("pointerleave", handlePointerLeave);
+
+      if (videoFallbackRaf !== null) {
+        window.cancelAnimationFrame(videoFallbackRaf);
+      }
+      if (videoEl) {
+        if (
+          videoCallbackHandle !== null &&
+          typeof videoEl.cancelVideoFrameCallback === "function"
+        ) {
+          videoEl.cancelVideoFrameCallback(videoCallbackHandle);
+        }
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.load();
+      }
+      if (gl) {
+        if (stillTexture) gl.deleteTexture(stillTexture);
+        for (const tex of cachedFrames) {
+          gl.deleteTexture(tex);
+        }
+        if (positionBuffer) gl.deleteBuffer(positionBuffer);
+        if (program) gl.deleteProgram(program);
+      }
+    };
+  }, []);
+
+  const handleStepPointerDown = (
+    id: StepId,
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDraggingId(id);
+    setHintHidden(true);
+    dragInfoRef.current = {
+      id,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      origX: steps[id].x,
+      origY: steps[id].y,
+    };
+  };
+
+  const handleStepPointerMove = (
+    id: StepId,
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    const info = dragInfoRef.current;
+    const plane = planeRef.current;
+    if (!info || info.id !== id || !plane) return;
+
+    const rect = plane.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const dxPct = ((e.clientX - info.startClientX) / rect.width) * 100;
+    const dyPct = ((e.clientY - info.startClientY) / rect.height) * 100;
+
+    const maxX = id === "qa" ? 72 : 66;
+    const maxY = id === "qa" ? 80 : 70;
+
+    const nextX = Math.min(maxX, Math.max(2, info.origX + dxPct));
+    const nextY = Math.min(maxY, Math.max(4, info.origY + dyPct));
+
+    setSteps((prev) => ({
+      ...prev,
+      [id]: { x: nextX, y: nextY },
+    }));
+  };
+
+  const handleStepPointerUp = (
+    id: StepId,
+    e: React.PointerEvent<HTMLDivElement>
+  ) => {
+    if (!dragInfoRef.current || dragInfoRef.current.id !== id) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    dragInfoRef.current = null;
+    setDraggingId(null);
+    setSaveState("saving");
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+    saveTimerRef.current = window.setTimeout(() => {
+      setSaveState("saved");
+    }, 650);
+  };
+
+  const handleUndo = () => {
+    setSteps(INITIAL_STEPS);
+    setZoom(80);
+    setHintHidden(false);
+    setSaveState("saved");
+  };
+
+  const handleZoomOut = () => setZoom((z) => Math.max(60, z - 10));
+  const handleZoomIn = () => setZoom((z) => Math.min(110, z + 10));
+
+  const scaleFactor = zoom / 80;
 
   return (
-    <section
-      id="top"
-      ref={sectionRef}
-      className="pt-3 sm:pt-4 md:pt-5 pb-2 md:pb-4 lg:min-h-[min(760px,calc(100dvh-96px))] flex items-stretch"
-    >
-      <div className="relative w-full flex flex-col gap-3.5 lg:gap-0 lg:justify-between lg:rounded-[32px] lg:bg-[#FF5EAD] lg:overflow-hidden lg:shadow-[0_20px_60px_-20px_rgba(255,86,168,0.45)] lg:p-12">
-        {/* Desktop background mascot & subtle gradient scrim */}
-        <motion.div
-          aria-hidden="true"
-          style={reduceMotion ? undefined : { y: mascotY, scale: mascotScale }}
-          className="hidden lg:flex pointer-events-none select-none lg:absolute lg:inset-y-0 lg:left-0 lg:w-[64%] lg:[mask-image:linear-gradient(to_right,black_0%,black_74%,transparent_100%)] items-center justify-center overflow-hidden"
-        >
-          <img
-            src="/images/hero-mascot.jpg"
-            alt=""
-            className="w-full h-full object-cover object-[center_24%] opacity-95"
-          />
-        </motion.div>
-
-        {/* Floating accent sparkles with differential scroll depth (Desktop) */}
-        <motion.div
-          aria-hidden="true"
-          style={reduceMotion ? undefined : { y: sparkY }}
-          className="hidden lg:flex pointer-events-none absolute top-8 left-8 items-center gap-2"
-        >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#B8F226] text-[#141418] shadow-sm">
-            <Sparkle size={18} weight="fill" />
-          </span>
-        </motion.div>
-
-        {/* Desktop bottom contrast scrim */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 lg:h-[68%] bg-gradient-to-t from-[#9E1159] via-[#C71E74]/85 to-transparent"
-        />
-
-        {/* Foreground Content Grid */}
-        <div className="relative z-10 lg:mt-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-10 items-end lg:pt-6">
-          {/* Left Copy Block (Standalone Pink Poster on Mobile, Transparent Grid Column on Desktop) */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="relative rounded-[26px] bg-[#FF5EAD] overflow-hidden min-h-[390px] sm:min-h-[430px] p-5 sm:p-6 flex flex-col justify-between shadow-[0_18px_45px_-18px_rgba(255,86,168,0.45)] lg:static lg:rounded-none lg:bg-transparent lg:overflow-visible lg:min-h-0 lg:p-0 lg:shadow-none lg:col-span-6 lg:block text-white lg:pb-1"
+    <section id="codeit-hero" ref={heroRef} className="codeit-hero-scope">
+      {/* Navbar */}
+      <header className="ch-nav">
+        <div className="ch-nav-left">
+          <a
+            href="#codeit-hero"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="ch-brand"
           >
-            {/* Mobile-only Full-Bleed Mascot Backdrop + Contrast Scrim */}
-            <div
-              aria-hidden="true"
-              className="lg:hidden pointer-events-none select-none absolute inset-0"
+            <img src="/logo.png" alt="Codeit logo" className="ch-logo-img" />
+            <span className="ch-brand-name">CodeIt</span>
+          </a>
+
+          <nav aria-label="Navigasi utama" className="ch-nav-links">
+            <a
+              href="#paket"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("paket");
+              }}
+              className="ch-nav-link"
             >
-              <img
-                src="/images/hero-mascot.jpg"
-                alt=""
-                className="w-full h-full object-cover object-[center_20%] opacity-95"
+              Layanan
+            </a>
+            <a
+              href="#portofolio"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("portofolio");
+              }}
+              className="ch-nav-link"
+            >
+              Portofolio
+            </a>
+            <a
+              href="#konsultasi-wa"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("konsultasi-wa");
+              }}
+              className="ch-nav-link"
+            >
+              Solusi
+            </a>
+            <a
+              href="#paket"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("paket");
+              }}
+              className="ch-nav-link"
+            >
+              Harga
+            </a>
+            <a
+              href="#cara-kerja"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("cara-kerja");
+              }}
+              className="ch-nav-link"
+            >
+              Proses
+            </a>
+          </nav>
+        </div>
+
+        <div className="ch-nav-ctas">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ch-btn-outline"
+          >
+            Konsultasi
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ch-btn-solid"
+          >
+            Mulai Proyek
+          </a>
+        </div>
+      </header>
+
+      {/* Centred Hero Copy */}
+      <div className="ch-copy">
+        <div className="ch-badge-pill ch-anim-1">
+          <span className="ch-badge-disc" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 4L4 8.5L12 13L20 8.5L12 4Z"
+                fill="#1B48E8"
               />
-              <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#9E1159] via-[#C71E74]/80 to-transparent" />
-            </div>
+              <path
+                d="M4 12.2L12 16.7L20 12.2"
+                stroke="#1B48E8"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M4 15.8L12 20.3L20 15.8"
+                stroke="#1B48E8"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span className="ch-badge-text">100% TERIMA BERES &amp; SIAP PAKAI</span>
+        </div>
 
-            <span className="relative z-10 self-start inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] bg-[#141418] text-[#B8F226] px-3 sm:px-3.5 py-1.5 rounded-full lg:mb-4">
-              Jasa Website, CRM &amp; ERP
-            </span>
+        <h1 className="ch-h1 ch-anim-2">
+          Website modern
+          <br />
+          untuk bisnis beda kelas
+        </h1>
 
-            <div className="relative z-10 mt-auto pt-28 sm:pt-36 lg:pt-0">
-              <h1 className="font-display font-bold text-[28px] sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.1] sm:leading-[1.08] tracking-tight text-white">
-                Website Apapun yang Kamu Mau, Kami Bikin Jadi Beda Kelas.
-              </h1>
+        <p className="ch-sub ch-anim-3">
+          Dari landing page hingga sistem CRM &amp; ERP, semua dirancang rapi, cepat,
+          dan tanpa ribet teknis.
+        </p>
 
-              <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-white/95 leading-relaxed max-w-[46ch]">
-                Mulai dari landing page, web profil, katalog, hingga sistem CRM, ERP, dan
-                WebGIS custom. Ceritakan idemu, kami wujudkan sampai online.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Right Interactive Selector Card (Blastup-inspired) */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 w-full max-w-[560px] mx-auto lg:mr-0 lg:ml-auto bg-white rounded-[24px] p-4 sm:p-5 md:p-6 shadow-[0_14px_35px_-16px_rgba(20,20,24,0.14)] lg:shadow-[0_24px_60px_-15px_rgba(20,20,24,0.28)] border border-[#141418]/8 text-[#141418]"
+        <div className="ch-copy-actions ch-anim-4">
+          <button
+            type="button"
+            onClick={() => scrollToSection("cara-kerja")}
+            className="ch-btn-explore"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5 sm:mb-4">
-              <p className="font-display font-bold text-[15px] sm:text-base md:text-lg text-[#141418] leading-snug">
-                Pilih website atau sistem yang kamu butuhkan
-              </p>
-              <span className="self-start sm:self-auto inline-flex items-center gap-1 text-xs font-semibold text-[#4A4A5A] bg-[#F8F8FB] px-2.5 py-1 rounded-full shrink-0">
-                <Clock size={14} weight="bold" className="text-[#6838F5]" />
-                {selectedPkg.duration}
-              </span>
-            </div>
+            Lihat Layanan
+          </button>
 
-            {/* 3x2 Grid of Interactive Package Tiles */}
-            <div
-              role="radiogroup"
-              aria-label="Pilihan jenis website"
-              className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5"
-            >
-              {HERO_PACKAGES.map((pkg) => {
-                const isSelected = pkg.id === selectedPkg.id;
-                return (
-                  <button
-                    key={pkg.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => setSelectedId(pkg.id)}
-                    className={`relative rounded-2xl px-2.5 py-2.5 sm:px-3.5 sm:py-3.5 text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] ${
-                      isSelected
-                        ? "text-white"
-                        : "bg-[#F8F8FB] hover:bg-[#EFEFF6] text-[#141418] border border-[#141418]/6"
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="hero-tile-active"
-                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-2xl bg-[#141418]"
+          <a
+            href="#portofolio"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("portofolio");
+            }}
+            className="ch-link-portfolio"
+          >
+            <span aria-hidden="true">▷</span>
+            <span>Lihat portofolio</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Interactive 3D-Tilting Pipeline Dashboard Behind Grass */}
+      <div className="ch-dash-stage">
+        <div className="ch-dash-rise">
+          <div ref={dashRef} className="ch-dash">
+            {/* Left Sidebar */}
+            <aside className="ch-sidebar" aria-label="Workspace menu">
+              <div className="ch-sb-head">
+                <span className="ch-sb-logo">CodeIt</span>
+                <span className="ch-sb-collapse" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <rect
+                      x="2"
+                      y="2.5"
+                      width="12"
+                      height="11"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                    />
+                    <line
+                      x1="6"
+                      y1="2.5"
+                      x2="6"
+                      y2="13.5"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              <div className="ch-sb-search">
+                <span className="ch-sb-search-left">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                  <span>Cari proyek…</span>
+                </span>
+                <span className="ch-sb-kbd">⌘ F</span>
+              </div>
+
+              <div className="ch-sb-label">WORKSPACE</div>
+
+              <div className="ch-sb-nav">
+                <div className="ch-sb-item">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+                    <rect x="9" y="2" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+                    <rect x="2" y="9" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+                    <rect x="9" y="9" width="5" height="5" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  <span>Overview</span>
+                </div>
+                <div className="ch-sb-item is-active">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="4" cy="4" r="2" stroke="currentColor" strokeWidth="1.3" />
+                    <circle cx="12" cy="12" r="2" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M6 4h3a3 3 0 0 1 3 3v3" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  <span>Project Flow</span>
+                </div>
+                <div className="ch-sb-item">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M2.8 8h10.4M8 2.5c1.8 2 1.8 9 0 11" stroke="currentColor" strokeWidth="1.2" />
+                  </svg>
+                  <span>Domain &amp; SSL</span>
+                </div>
+                <div className="ch-sb-item">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2.5" y="3" width="11" height="10" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M2.5 6.5h11" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  <span>Templates</span>
+                </div>
+              </div>
+            </aside>
+
+            {/* Right Main Panel */}
+            <div className="ch-main">
+              {/* Top Bar */}
+              <div className="ch-topbar">
+                <div className="ch-crumbs">
+                  <span>Clients</span>
+                  <span>/</span>
+                  <span>Web &amp; CRM</span>
+                  <span>/</span>
+                  <strong>Launch Pipeline</strong>
+                </div>
+
+                <div className="ch-top-actions">
+                  <button type="button" className="ch-icon-circle" aria-label="Pesan">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3 3.5h10v7H6.5L3.5 13V3.5z"
+                        stroke="currentColor"
+                        strokeWidth="1.3"
                       />
-                    )}
-                    <span className="relative z-10 flex flex-col gap-1">
-                      <span className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="font-display font-bold text-[13px] sm:text-[15px] leading-tight">
-                          {pkg.label}
-                        </span>
-                        {pkg.badge && (
-                          <span
-                            className={`text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                              isSelected
-                                ? "bg-[#B8F226] text-[#141418]"
-                                : "bg-[#FF8A1E]/20 text-[#9A4700]"
-                            }`}
-                          >
-                            {pkg.badge}
-                          </span>
-                        )}
-                      </span>
-                      <span
-                        className={`text-[11px] sm:text-xs font-semibold ${
-                          isSelected ? "text-[#B8F226]" : "text-[#4A4A5A]"
-                        }`}
-                      >
-                        {pkg.subLabel}
+                    </svg>
+                  </button>
+                  <button type="button" className="ch-icon-circle" aria-label="Notifikasi">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.5 10.5v-3a3.5 3.5 0 1 1 7 0v3l1.2 1.5H3.3l1.2-1.5z"
+                        stroke="currentColor"
+                        strokeWidth="1.3"
+                      />
+                    </svg>
+                  </button>
+                  <span className="ch-ai-pill">Get AI Audit ✧</span>
+                  <span className="ch-av ch-av-0 ch-av-top" aria-hidden="true" />
+                </div>
+              </div>
+
+              {/* Dotted Work Area */}
+              <div className="ch-work">
+                {/* Floating Title Pill Bar */}
+                <div className="ch-titlebar">
+                  <div className="ch-tb-left">
+                    <span className="ch-tb-title">← Website &amp; Sistem CRM</span>
+                    <span className="ch-status-tag">IN PROGRESS</span>
+                  </div>
+
+                  <div className="ch-tb-right">
+                    <span
+                      className={`ch-saved ${saveState === "saving" ? "is-saving" : ""}`}
+                    >
+                      <span aria-hidden="true">⟳</span>
+                      <span>
+                        {saveState === "saving" ? "Saving…" : "Saved just now"}
                       </span>
                     </span>
-                  </button>
-                );
-              })}
-            </div>
 
-            {/* Live Selected Package Explanation */}
-            <div className="mt-4 rounded-2xl bg-[#F8F8FB] border border-[#141418]/6 px-4 py-3">
-              <p className="text-xs md:text-sm text-[#4A4A5A] leading-relaxed">
-                <strong className="text-[#141418]">{selectedPkg.label}:</strong>{" "}
-                {selectedPkg.summary}
-              </p>
-            </div>
+                    <span className="ch-av-stack" aria-hidden="true">
+                      <span className="ch-av ch-av-1 ch-av-sm" />
+                      <span className="ch-av ch-av-2 ch-av-sm" />
+                      <span className="ch-av ch-av-3 ch-av-sm" />
+                    </span>
 
-            {/* Dynamic WhatsApp CTA */}
-            <a
-              href={buildWhatsAppUrl(selectedPkg.waMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 w-full inline-flex items-center justify-center gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm md:text-base py-3.5 px-6 rounded-full transition-transform active:scale-[0.98] whitespace-nowrap"
-            >
-              <WhatsappLogo size={20} weight="fill" className="text-[#B8F226] shrink-0" />
-              <span>Tanya Layanan Ini</span>
-              <ArrowRight size={18} weight="bold" className="shrink-0" />
-            </a>
-          </motion.div>
+                    <span className="ch-tb-div" aria-hidden="true" />
+
+                    <button type="button" className="ch-btn-brief">
+                      Save Brief
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsLive((prev) => !prev)}
+                      className={`ch-btn-launch ${isLive ? "is-live" : ""}`}
+                    >
+                      {isLive ? "Live ✓" : "Launch Live"}
+                    </button>
+                    <span className="ch-tb-more" aria-hidden="true">
+                      ⋮
+                    </span>
+                  </div>
+                </div>
+
+                {/* Controls Row: Undo/Redo, Drag Hint, Zoom */}
+                <div className="ch-controls-row">
+                  <div className="ch-pill-group">
+                    <button
+                      type="button"
+                      onClick={handleUndo}
+                      aria-label="Reset pipeline"
+                      className="ch-pill-btn"
+                    >
+                      ↺
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Redo pipeline"
+                      className="ch-pill-btn"
+                    >
+                      ↻
+                    </button>
+                  </div>
+
+                  <div className="ch-controls-right">
+                    <span
+                      className={`ch-drag-hint ${hintHidden ? "is-hidden" : ""}`}
+                    >
+                      <span aria-hidden="true">✥</span>
+                      <span>Drag the steps</span>
+                    </span>
+
+                    <div className="ch-pill-group">
+                      <button
+                        type="button"
+                        onClick={handleZoomOut}
+                        aria-label="Perkecil kanvas"
+                        className="ch-pill-btn"
+                      >
+                        −
+                      </button>
+                      <span className="ch-zoom-pct">{zoom}%</span>
+                      <button
+                        type="button"
+                        onClick={handleZoomIn}
+                        aria-label="Perbesar kanvas"
+                        className="ch-pill-btn"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Pipeline Draggable Canvas */}
+                <div className="ch-canvas-wrap">
+                  <div
+                    ref={planeRef}
+                    className="ch-canvas-plane"
+                    style={{ transform: `scale(${scaleFactor})` }}
+                  >
+                    {/* Marching Dashed Orange Connectors */}
+                    <svg className="ch-svg-lines" aria-hidden="true">
+                      {connectors.qa && (
+                        <path className="ch-conn-path" d={connectors.qa} />
+                      )}
+                      {connectors.dev && (
+                        <path className="ch-conn-path" d={connectors.dev} />
+                      )}
+                    </svg>
+
+                    {/* Step 1: Discovery */}
+                    <div
+                      ref={stepDiscoveryRef}
+                      onPointerDown={(e) => handleStepPointerDown("discovery", e)}
+                      onPointerMove={(e) => handleStepPointerMove("discovery", e)}
+                      onPointerUp={(e) => handleStepPointerUp("discovery", e)}
+                      onPointerCancel={(e) => handleStepPointerUp("discovery", e)}
+                      style={{
+                        left: `${steps.discovery.x}%`,
+                        top: `${steps.discovery.y}%`,
+                      }}
+                      className={`ch-step-node ${draggingId === "discovery" ? "is-dragging" : ""
+                        }`}
+                    >
+                      <div className="ch-step-card">
+                        <div className="ch-card-head-lilac">
+                          <span>Discovery</span>
+                          <span>⋮</span>
+                        </div>
+                        <div className="ch-card-body">
+                          Brief &amp; UI/UX wireframe disetujui
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Step 2: Revisi & QA Check Pill */}
+                    <div
+                      ref={stepQaRef}
+                      onPointerDown={(e) => handleStepPointerDown("qa", e)}
+                      onPointerMove={(e) => handleStepPointerMove("qa", e)}
+                      onPointerUp={(e) => handleStepPointerUp("qa", e)}
+                      onPointerCancel={(e) => handleStepPointerUp("qa", e)}
+                      style={{
+                        left: `${steps.qa.x}%`,
+                        top: `${steps.qa.y}%`,
+                      }}
+                      className={`ch-step-node ${draggingId === "qa" ? "is-dragging" : ""
+                        }`}
+                    >
+                      <div className="ch-step-pill">
+                        <span className="ch-red-disc" aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                            <path
+                              d="M3.5 8.5l3 3 6-6.5"
+                              stroke="currentColor"
+                              strokeWidth="2.1"
+                            />
+                          </svg>
+                        </span>
+                        <span>Revisi &amp; QA Check</span>
+                      </div>
+                    </div>
+
+                    {/* Step 3: Development */}
+                    <div
+                      ref={stepDevRef}
+                      onPointerDown={(e) => handleStepPointerDown("development", e)}
+                      onPointerMove={(e) => handleStepPointerMove("development", e)}
+                      onPointerUp={(e) => handleStepPointerUp("development", e)}
+                      onPointerCancel={(e) => handleStepPointerUp("development", e)}
+                      style={{
+                        left: `${steps.development.x}%`,
+                        top: `${steps.development.y}%`,
+                      }}
+                      className={`ch-step-node ${draggingId === "development" ? "is-dragging" : ""
+                        }`}
+                    >
+                      <div className="ch-step-card">
+                        <div className="ch-card-head-plain">
+                          <span>Development</span>
+                          <span>⋮</span>
+                        </div>
+                        <div className="ch-card-body">
+                          Build responsive UI &amp; CRM
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right-Hand Inspector Panel */}
+                <aside className="ch-prop-panel" aria-label="Step inspector">
+                  <div className="ch-prop-head">
+                    <div className="ch-prop-title-wrap">
+                      <span className="ch-orange-disc" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="M5 4.5L2 8l3 3.5M11 4.5L14 8l-3 3.5"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                          />
+                        </svg>
+                      </span>
+                      <span>Development</span>
+                    </div>
+                    <span className="ch-prop-close" aria-hidden="true">
+                      ×
+                    </span>
+                  </div>
+
+                  <div className="ch-prop-field">
+                    <span>Build responsive UI &amp; CRM</span>
+                    <span aria-hidden="true">✎</span>
+                  </div>
+
+                  <div className="ch-prop-sub">Next Step</div>
+
+                  <div className="ch-prop-field">
+                    <span>Deploy ke domain utama</span>
+                    <span aria-hidden="true">⌄</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Grass Hills Shader Canvas */}
+      <div className="ch-hills-wrap" aria-hidden="true">
+        {webglFailed ? (
+          <div className="ch-hills-fallback" />
+        ) : (
+          <canvas ref={canvasRef} className="ch-hills-canvas" />
+        )}
       </div>
     </section>
   );
