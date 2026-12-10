@@ -6,7 +6,7 @@ import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 const QUICK_TOPICS = [
   {
     label: "Tanya Layanan & Estimasi",
-    message: `Halo ${SITE_CONFIG.brandName}! Boleh info detail pembuatan website + integrasi WhatsApp beserta estimasinya?`,
+    message: `Halo ${SITE_CONFIG.brandName}! Boleh info detail pembuatan website atau sistem digital?`,
   },
   {
     label: "Konsultasi Sistem CRM / ERP",

@@ -211,16 +211,39 @@ export function HeroSection() {
         uniform sampler2D uTexB;
         uniform float uMix;
         varying vec2 vUv;
-        vec4 keyBlue(vec4 c) {
+        float keyAlpha(sampler2D tex, vec2 uv) {
+          vec4 c = texture2D(tex, uv);
+          float m = max(c.r, c.g);
+          float d = c.b - m;
+          return 1.0 - smoothstep(0.05, 0.26, d);
+        }
+        vec4 sampleGrass(sampler2D tex, vec2 uv) {
+          vec4 c = texture2D(tex, uv);
           float m = max(c.r, c.g);
           float d = c.b - m;
           float alpha = 1.0 - smoothstep(0.05, 0.26, d);
-          float b = min(c.b, m + 0.02);
-          return vec4(vec3(c.r, c.g, b) * alpha, alpha);
+          vec3 rgb = vec3(c.r, c.g, min(c.b, m + 0.02));
+          if (alpha > 0.01) {
+            float sky1 = 1.0 - keyAlpha(tex, uv - vec2(0.0, 0.008));
+            float sky2 = 1.0 - keyAlpha(tex, uv - vec2(0.0, 0.018));
+            float sky3 = 1.0 - keyAlpha(tex, uv - vec2(0.0, 0.030));
+            float skyL = 1.0 - keyAlpha(tex, uv + vec2(-0.005, -0.014));
+            float skyR = 1.0 - keyAlpha(tex, uv + vec2(0.005, -0.014));
+            float ridge = clamp(
+              sky1 * 0.45 + sky2 * 0.25 + sky3 * 0.12 + (skyL + skyR) * 0.09,
+              0.0,
+              1.0
+            );
+            float luma = dot(rgb, vec3(0.299, 0.587, 0.114));
+            float tipMask = ridge * smoothstep(0.14, 0.52, luma);
+            vec3 pinkTip = vec3(0.99, 0.48, 0.82);
+            rgb = mix(rgb, pinkTip, clamp(tipMask * 0.64, 0.0, 0.64));
+          }
+          return vec4(rgb * alpha, alpha);
         }
         void main() {
-          vec4 a = keyBlue(texture2D(uTexA, vUv));
-          vec4 b = keyBlue(texture2D(uTexB, vUv));
+          vec4 a = sampleGrass(uTexA, vUv);
+          vec4 b = sampleGrass(uTexB, vUv);
           gl_FragColor = mix(a, b, uMix);
         }
       `;
@@ -637,32 +660,6 @@ export function HeroSection() {
 
       {/* Centred Hero Copy */}
       <div className="ch-copy">
-        <div className="ch-badge-pill ch-anim-1">
-          <span className="ch-badge-disc" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 4L4 8.5L12 13L20 8.5L12 4Z"
-                fill="#1B48E8"
-              />
-              <path
-                d="M4 12.2L12 16.7L20 12.2"
-                stroke="#1B48E8"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M4 15.8L12 20.3L20 15.8"
-                stroke="#1B48E8"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="ch-badge-text">100% TERIMA BERES &amp; SIAP PAKAI</span>
-        </div>
-
         <h1 className="ch-h1 ch-anim-2">
           Website modern
           <br />

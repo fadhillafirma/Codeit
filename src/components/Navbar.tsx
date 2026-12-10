@@ -63,11 +63,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 key={item.label}
                 href={href}
                 onClick={(e) => handleLinkClick(e, item.path, item.hash)}
-                className={`text-sm font-semibold transition-colors whitespace-nowrap ${
-                  isActive
-                    ? "text-[#6838F5] font-bold"
-                    : "text-[#4A4A5A] hover:text-[#141418]"
-                }`}
+                className={`text-sm font-semibold transition-colors whitespace-nowrap ${isActive
+                  ? "text-[#6838F5] font-bold"
+                  : "text-[#4A4A5A] hover:text-[#141418]"
+                  }`}
               >
                 {item.label}
               </a>
@@ -119,11 +118,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   key={item.label}
                   href={href}
                   onClick={(e) => handleLinkClick(e, item.path, item.hash)}
-                  className={`px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${
-                    isActive
-                      ? "bg-[#EFEAFF] text-[#6838F5]"
-                      : "text-[#141418] hover:bg-[#F8F8FB]"
-                  }`}
+                  className={`px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${isActive
+                    ? "bg-[#EFEAFF] text-[#6838F5]"
+                    : "text-[#141418] hover:bg-[#F8F8FB]"
+                    }`}
                 >
                   {item.label}
                 </a>
