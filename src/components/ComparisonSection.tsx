@@ -52,7 +52,7 @@ export function ComparisonSection() {
           <div className="flex items-center gap-3 pb-4 sm:pb-5 border-b border-white/16">
             <img
               src="/logo.png"
-              alt=""
+              alt="Logo CodeIt jasa pembuatan website terima beres"
               height={32}
               className="h-8 w-auto object-contain"
             />

@@ -76,7 +76,7 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
             <div className="flex items-center gap-2.5">
               <img
                 src="/logo.png"
-                alt={`${SITE_CONFIG.brandName} logo`}
+                alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website Modern`}
                 height={32}
                 className="h-8 w-auto object-contain"
               />

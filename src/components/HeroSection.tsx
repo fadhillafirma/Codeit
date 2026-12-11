@@ -580,7 +580,11 @@ export function HeroSection() {
             }}
             className="ch-brand"
           >
-            <img src="/logo.png" alt="Codeit logo" className="ch-logo-img" />
+            <img
+              src="/logo.png"
+              alt="Logo CodeIt — Jasa Pembuatan Website Modern"
+              className="ch-logo-img"
+            />
             <span className="ch-brand-name">CodeIt</span>
           </a>
 
@@ -661,6 +665,7 @@ export function HeroSection() {
       {/* Centred Hero Copy */}
       <div className="ch-copy">
         <h1 className="ch-h1 ch-anim-2">
+          <span className="ch-sr-only">CodeIt — Jasa Pembuatan </span>
           Website modern
           <br />
           untuk bisnis beda kelas

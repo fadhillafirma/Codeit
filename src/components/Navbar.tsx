@@ -44,7 +44,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         >
           <img
             src="/logo.png"
-            alt={`${SITE_CONFIG.brandName} logo`}
+            alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website`}
             height={36}
             className="h-8 sm:h-9 w-auto object-contain"
           />

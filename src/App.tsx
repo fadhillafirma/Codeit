@@ -31,6 +31,23 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  useEffect(() => {
+    const isProjects = currentPath === "/projects";
+    document.title = isProjects
+      ? "Portofolio & Project CodeIt — Jasa Pembuatan Website Modern"
+      : "CodeIt — Jasa Pembuatan Website Modern & Siap Pakai";
+
+    const canonicalUrl = isProjects
+      ? "https://codeit.biz.id/projects"
+      : "https://codeit.biz.id/";
+    const canonicalLink = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]'
+    );
+    if (canonicalLink) {
+      canonicalLink.href = canonicalUrl;
+    }
+  }, [currentPath]);
+
   const navigate = useCallback((path: string, hash?: string) => {
     const targetPath = normalizePath(path);
     const targetUrl = hash ? `${targetPath}#${hash}` : targetPath;

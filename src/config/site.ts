@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  brandName: "Codeit",
+  brandName: "CodeIt",
   tagline: "Website Seru yang Bikin Chat WhatsApp Terus Nyala",
   whatsappNumber: "6285157642994",
   whatsappDisplay: "+62 851-5764-2994",
