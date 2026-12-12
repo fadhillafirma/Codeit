@@ -43,8 +43,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] pr-1"
         >
           <img
-            src="/logo.png"
+            src="/images/logo-nav.webp"
             alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website`}
+            width={44}
             height={36}
             className="h-8 sm:h-9 w-auto object-contain"
           />

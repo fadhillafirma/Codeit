@@ -43,8 +43,10 @@ export function HeroSection() {
           className="ch-brand"
         >
           <img
-            src="/logo.png"
+            src="/images/logo-nav.webp"
             alt="Logo CodeIt — Jasa Pembuatan Website Modern"
+            width={52}
+            height={42}
             className="ch-logo-img"
           />
           <span className="ch-brand-name">{SITE_CONFIG.brandName}</span>

@@ -62,10 +62,13 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
 
           <div className="lg:col-span-5 flex justify-center">
             <img
-              src="/images/cta-rocket.jpg"
+              src="/images/cta-rocket.webp"
               alt="Ilustrasi roket meluncur dari laptop dan ponsel dengan gelembung chat"
-              className="w-full max-w-[380px] object-cover"
+              width={840}
+              height={627}
+              className="w-full max-w-[380px] h-auto object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </motion.div>
@@ -75,8 +78,9 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2.5">
               <img
-                src="/logo.png"
+                src="/images/logo-nav.webp"
                 alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website Modern`}
+                width={40}
                 height={32}
                 className="h-8 w-auto object-contain"
               />

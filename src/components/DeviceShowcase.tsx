@@ -190,7 +190,11 @@ export function DeviceShowcase() {
     window.innerWidth < COMPACT_WIDTH ? "phone" : "laptop"
   );
   const [pickedByUser, setPickedByUser] = useState(false);
-  const [stageWidth, setStageWidth] = useState(DEVICE_WIDTH.laptop);
+  const [stageWidth, setStageWidth] = useState(() =>
+    typeof window !== "undefined"
+      ? Math.min(DEVICE_WIDTH.laptop, Math.max(280, window.innerWidth - 32))
+      : DEVICE_WIDTH.laptop
+  );
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -216,11 +220,17 @@ export function DeviceShowcase() {
   }, [pickedByUser]);
 
   const isCompact = stageWidth < COMPACT_WIDTH;
-  const maxScale = isCompact ? COMPACT_MAX_SCALE[device] : 1;
-  const scale = Math.min(maxScale, stageWidth / DEVICE_WIDTH[device]);
+  const getDeviceScale = (target: Device) => {
+    const targetMax = isCompact ? COMPACT_MAX_SCALE[target] : 1;
+    return Math.min(targetMax, stageWidth / DEVICE_WIDTH[target]);
+  };
+  const scale = getDeviceScale(device);
+  const fixedCompactHeight = Math.max(
+    ...DEVICES.map((d) => Math.round(DEVICE_HEIGHT[d.id] * getDeviceScale(d.id)))
+  ) + 12;
   const stageStyle =
     stageWidth < STAGE_FIT_WIDTH
-      ? { height: `${Math.round(DEVICE_HEIGHT[device] * scale) + 12}px` }
+      ? { height: `${fixedCompactHeight}px` }
       : undefined;
 
   return (

@@ -94,8 +94,11 @@ export function StepsSection() {
                 <img
                   src={step.image}
                   alt={step.imageAlt}
+                  width={960}
+                  height={717}
                   className="w-full h-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

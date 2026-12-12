@@ -84,7 +84,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Cerita Santai via WhatsApp",
     description:
       "Gak perlu ngerti istilah teknis. Ceritakan saja usahamu jualan apa, siapa pembelinya, dan gaya warna yang kamu suka.",
-    image: "/images/step-1-chat.jpg",
+    image: "/images/step-1-chat.webp",
     imageAlt: "Ilustrasi gelembung chat dan laptop untuk konsultasi santai via WhatsApp",
   },
   {
@@ -93,7 +93,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Kami Desain & Sambungkan WA",
     description:
       "Tim kami merangkai tampilan yang seru, menulis kata-kata promosi yang ramah, dan memasang tombol WhatsApp pintar.",
-    image: "/images/step-2-design.jpg",
+    image: "/images/step-2-design.webp",
     imageAlt: "Ilustrasi menyusun tampilan website penuh warna dengan ikon kuas dan blok UI",
   },
   {
@@ -102,7 +102,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Web Online",
     description:
       "Website langsung aktif di link pilihanmu.",
-    image: "/images/step-3-launch.jpg",
+    image: "/images/step-3-launch.webp",
     imageAlt: "Ilustrasi ponsel menerima banyak notifikasi chat WhatsApp dan bintang perayaan",
   },
 ];
@@ -273,7 +273,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "lembaga",
     url: "https://upz.nagariguguaksijunjung.id/",
     displayUrl: "upz.nagariguguaksijunjung.id",
-    image: "/images/portfolio-upz.png",
+    image: "/images/portfolio-upz.webp",
     imageAlt:
       "Tampilan halaman utama website resmi Unit Pengumpul Zakat (UPZ) Nagari Guguak Sijunjung",
     summary:
@@ -292,7 +292,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "profil",
     url: "https://www.galapagos.id/",
     displayUrl: "galapagos.id",
-    image: "/images/portfolio-galapagos.jpg",
+    image: "/images/portfolio-galapagos.webp",
     imageAlt:
       "Tampilan halaman utama website Perkumpulan Galapagos - Dari Ranah Minang untuk Bumi Sejak 1986",
     summary:
@@ -311,19 +311,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "webgis",
     url: "https://www.galapagos.id/festival-tanam-hulu",
     displayUrl: "galapagos.id/festival-tanam-hulu",
-    image: "/images/portfolio-fth-hero.jpg",
+    image: "/images/portfolio-fth-hero.webp",
     imageAlt:
       "Halaman utama Festival Tanam Hulu Kota Padang - Menyemai Lereng, Selamatkan Padang",
     featured: true,
     gallery: [
       {
         label: "Beranda",
-        image: "/images/portfolio-fth-hero.jpg",
+        image: "/images/portfolio-fth-hero.webp",
         alt: "Halaman utama Festival Tanam Hulu Kota Padang - Menyemai Lereng, Selamatkan Padang",
       },
       {
         label: "Peta WebGIS",
-        image: "/images/portfolio-fth-webgis.jpg",
+        image: "/images/portfolio-fth-webgis.webp",
         alt: "Peta WebGIS Konservasi pemantauan titik tanam pohon di Kecamatan Pauh dan Kuranji, Kota Padang",
       },
     ],

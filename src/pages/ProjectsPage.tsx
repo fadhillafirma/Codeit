@@ -28,9 +28,11 @@ const FILTER_TABS: { value: FilterValue; label: string }[] = [
 function ProjectCard({
   project,
   index,
+  isPriority = false,
 }: {
   project: PortfolioProject;
   index: number;
+  isPriority?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -70,8 +72,12 @@ function ProjectCard({
             <img
               src={project.image}
               alt={project.imageAlt}
+              width={1200}
+              height={750}
               className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              loading="lazy"
+              loading={isPriority ? "eager" : "lazy"}
+              fetchPriority={isPriority ? "high" : "auto"}
+              decoding={isPriority ? "sync" : "async"}
             />
           </div>
         </a>
@@ -116,7 +122,13 @@ function ProjectCard({
   );
 }
 
-function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
+function FeaturedProjectCard({
+  project,
+  isPriority = false,
+}: {
+  project: PortfolioProject;
+  isPriority?: boolean;
+}) {
   const [activeSlide, setActiveSlide] = useState(0);
   const reduceMotion = useReducedMotion();
 
@@ -193,8 +205,12 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
             <img
               src={currentSlide.image}
               alt={currentSlide.alt}
+              width={1200}
+              height={750}
               className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-              loading="lazy"
+              loading={isPriority ? "eager" : "lazy"}
+              fetchPriority={isPriority ? "high" : "auto"}
+              decoding={isPriority ? "sync" : "async"}
             />
           </a>
         </div>
@@ -331,13 +347,22 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             }`}
           >
             {regularProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                isPriority={index === 0}
+              />
             ))}
           </div>
         )}
 
-        {featuredProjects.map((project) => (
-          <FeaturedProjectCard key={project.id} project={project} />
+        {featuredProjects.map((project, index) => (
+          <FeaturedProjectCard
+            key={project.id}
+            project={project}
+            isPriority={regularProjects.length === 0 && index === 0}
+          />
         ))}
 
         {/* 2 Companion CTA Cards */}

@@ -60,8 +60,11 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    width={1200}
+                    height={750}
                     className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="mt-2.5 px-1">

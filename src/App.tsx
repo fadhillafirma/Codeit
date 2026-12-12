@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
-import { StepsSection } from "./components/StepsSection";
 import { WhatsAppShowcaseSection } from "./components/WhatsAppShowcaseSection";
 import { PortfolioTeaserSection } from "./components/PortfolioTeaserSection";
 import { ServicesSection } from "./components/ServicesSection";
@@ -11,15 +10,59 @@ import { ComparisonSection } from "./components/ComparisonSection";
 import { FaqSection } from "./components/FaqSection";
 import { ClosingCtaFooter } from "./components/ClosingCtaFooter";
 import { FloatingWhatsAppButton } from "./components/FloatingWhatsAppButton";
-import { ProjectsPage } from "./pages/ProjectsPage";
 
-function normalizePath(pathname: string): string {
+const StepsSection = lazy(() =>
+  import("./components/StepsSection").then((m) => ({ default: m.StepsSection }))
+);
+const ProjectsPage = lazy(() =>
+  import("./pages/ProjectsPage").then((m) => ({ default: m.ProjectsPage }))
+);
+
+type AppRoute = "/" | "/projects" | "not-found";
+
+const ROUTE_META: Record<
+  AppRoute,
+  { title: string; description: string; canonical: string; robots: string }
+> = {
+  "/": {
+    title: "CodeIt — Jasa Pembuatan Website Modern & Siap Pakai",
+    description:
+      "CodeIt membantu bisnis, klinik, dan UMKM punya website modern, cepat diakses di HP, dan langsung terhubung ke WhatsApp tanpa ribet.",
+    canonical: "https://codeit.biz.id/",
+    robots: "index, follow",
+  },
+  "/projects": {
+    title: "Portofolio & Project CodeIt — Jasa Pembuatan Website Modern",
+    description:
+      "Lihat kumpulan website, portal lembaga, hingga sistem peta WebGIS karya CodeIt yang sudah tayang online, cepat, dan responsif di HP.",
+    canonical: "https://codeit.biz.id/projects",
+    robots: "index, follow",
+  },
+  "not-found": {
+    title: "Halaman Tidak Ditemukan — CodeIt",
+    description:
+      "Halaman yang Anda cari tidak tersedia. Kembali ke beranda CodeIt atau jelajahi halaman portofolio kami.",
+    canonical: "https://codeit.biz.id/",
+    robots: "noindex, nofollow",
+  },
+};
+
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) {
+    el.content = content;
+  }
+}
+
+function normalizePath(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, "");
-  return cleaned === "/projects" ? "/projects" : "/";
+  if (cleaned === "" || cleaned === "/index.html") return "/";
+  if (cleaned === "/projects") return "/projects";
+  return "not-found";
 }
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() =>
+  const [currentPath, setCurrentPath] = useState<AppRoute>(() =>
     normalizePath(window.location.pathname)
   );
 
@@ -32,33 +75,37 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const isProjects = currentPath === "/projects";
-    document.title = isProjects
-      ? "Portofolio & Project CodeIt — Jasa Pembuatan Website Modern"
-      : "CodeIt — Jasa Pembuatan Website Modern & Siap Pakai";
+    const meta = ROUTE_META[currentPath];
+    document.title = meta.title;
 
-    const canonicalUrl = isProjects
-      ? "https://codeit.biz.id/projects"
-      : "https://codeit.biz.id/";
     const canonicalLink = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]'
     );
     if (canonicalLink) {
-      canonicalLink.href = canonicalUrl;
+      canonicalLink.href = meta.canonical;
     }
+
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[name="robots"]', meta.robots);
+    setMetaContent('meta[property="og:url"]', meta.canonical);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
   }, [currentPath]);
 
   const navigate = useCallback((path: string, hash?: string) => {
     const targetPath = normalizePath(path);
-    const targetUrl = hash ? `${targetPath}#${hash}` : targetPath;
+    const resolvedPath = targetPath === "not-found" ? "/" : targetPath;
+    const targetUrl = hash ? `${resolvedPath}#${hash}` : resolvedPath;
 
     if (window.location.pathname + window.location.hash !== targetUrl) {
       window.history.pushState({}, "", targetUrl);
     }
 
-    setCurrentPath(targetPath);
+    setCurrentPath(resolvedPath);
 
-    if (targetPath === "/projects") {
+    if (resolvedPath === "/projects") {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       return;
     }
@@ -78,19 +125,64 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F8F8FB] text-[#141418] overflow-x-clip">
       <ScrollProgressBar />
-      {currentPath === "/projects" && (
+      {currentPath !== "/" && (
         <Navbar currentPath={currentPath} onNavigate={navigate} />
       )}
 
       {currentPath === "/projects" ? (
         <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 space-y-5 sm:space-y-6 md:space-y-8">
-          <ProjectsPage onNavigate={navigate} />
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] bg-white border border-[#141418]/8 p-8 mt-4" />
+            }
+          >
+            <ProjectsPage onNavigate={navigate} />
+          </Suspense>
+        </main>
+      ) : currentPath === "not-found" ? (
+        <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-6">
+          <section className="max-w-2xl mx-auto bg-white border border-[#141418]/8 p-6 sm:p-10 text-center shadow-[0_12px_36px_-22px_rgba(20,20,24,0.12)]">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] bg-[#EFEAFF] text-[#6838F5] px-3 py-1">
+              404
+            </span>
+            <h1 className="mt-4 font-display font-bold text-2xl sm:text-4xl text-[#141418]">
+              Halaman Tidak Ditemukan
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-[#4A4A5A]">
+              Alamat halaman yang Anda buka tidak tersedia. Silakan kembali ke beranda atau lihat portofolio proyek CodeIt.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className="bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3 cursor-pointer"
+              >
+                Kembali ke Beranda
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/projects")}
+                className="bg-[#B8F226] hover:bg-[#C6FA43] text-[#141418] font-bold text-sm px-6 py-3 cursor-pointer"
+              >
+                Lihat Portofolio
+              </button>
+            </div>
+          </section>
         </main>
       ) : (
         <>
           <HeroSection />
           <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-3 sm:pt-4 md:pt-5 space-y-5 sm:space-y-6 md:space-y-8">
-            <StepsSection />
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="min-h-[420px] rounded-[24px] md:rounded-[32px] bg-[#6838F5]"
+                />
+              }
+            >
+              <StepsSection />
+            </Suspense>
             <WhatsAppShowcaseSection />
             <PortfolioTeaserSection onOpenProjects={() => navigate("/projects")} />
             <ServicesSection />

@@ -170,7 +170,7 @@
   max-width: 680px;
   font-size: 19px;
   line-height: 1.6;
-  color: var(--ch-soft);
+  color: #ffffff;
 }
 
 .ch-actions {
@@ -307,7 +307,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  transition: height .45s var(--ch-ease);
 }
 
 .ch-device {
@@ -1018,7 +1017,7 @@
   }
 
   .ch-stage {
-    height: auto;
+    min-height: 360px;
   }
 
   .ch-card {

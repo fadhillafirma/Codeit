@@ -47,8 +47,9 @@ export function FloatingWhatsAppButton() {
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#141418]/8">
               <div className="flex items-center gap-2">
                 <img
-                  src="/logo.png"
+                  src="/images/logo-nav.webp"
                   alt="Logo CodeIt konsultasi pembuatan website via WhatsApp"
+                  width={30}
                   height={24}
                   className="h-6 w-auto object-contain"
                 />

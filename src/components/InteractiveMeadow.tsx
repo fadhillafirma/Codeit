@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 
 const WIND_VIDEO_URL = "/videos/grass-hills.mp4";
-const HILLS_STILL_URL = "/images/grass-hills-still.jpg";
+const HILLS_STILL_URL = "/images/grass-hills-still.webp";
 
-/** Crop the lower hill + daisy band out of the 1280x720 source so it fits the meadow container cleanly. */
+/** Both still image and video are pre-cropped to the 1280x388 meadow band. */
 const SRC_W = 1280;
-const SRC_Y = 232;
+const SRC_Y = 0;
 const SRC_H = 388;
 const TEX_W = 1280;
 const TEX_H = 388;
@@ -243,13 +243,35 @@ export function InteractiveMeadow({ heroRef }: InteractiveMeadowProps) {
     };
     stillImg.src = HILLS_STILL_URL;
 
-    // Play hidden video once and cache ~52 cropped frames into WebGL textures
+    // Play hidden video once and cache ~52 frames into WebGL textures; defer src until still paints
     const vid = document.createElement("video") as VideoWithFrameCallback;
     vid.crossOrigin = "anonymous";
     vid.muted = true;
     vid.playsInline = true;
-    vid.preload = "auto";
-    vid.src = WIND_VIDEO_URL;
+    vid.preload = "none";
+
+    let videoLoadTimer: number | null = null;
+    let videoIdleHandle: number | null = null;
+    const scheduleVideoLoad = () => {
+      if (isDisposed || vid.src) return;
+      const startLoad = () => {
+        if (isDisposed || vid.src) return;
+        vid.preload = "auto";
+        vid.src = WIND_VIDEO_URL;
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        videoIdleHandle = window.requestIdleCallback(startLoad, { timeout: 1200 });
+      } else {
+        videoLoadTimer = globalThis.setTimeout(startLoad, 300);
+      }
+    };
+
+    if (stillImg.complete && stillImg.naturalWidth > 0) {
+      scheduleVideoLoad();
+    } else {
+      stillImg.addEventListener("load", scheduleVideoLoad, { once: true });
+      stillImg.addEventListener("error", scheduleVideoLoad, { once: true });
+    }
 
     let videoCallbackHandle: number | null = null;
     let videoFallbackRaf: number | null = null;
@@ -348,6 +370,12 @@ export function InteractiveMeadow({ heroRef }: InteractiveMeadowProps) {
     return () => {
       isDisposed = true;
       window.cancelAnimationFrame(mainRaf);
+      if (videoLoadTimer !== null) {
+        globalThis.clearTimeout(videoLoadTimer);
+      }
+      if (videoIdleHandle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(videoIdleHandle);
+      }
       hero.removeEventListener("pointermove", handlePointerMove);
       hero.removeEventListener("pointerleave", handlePointerLeave);
 
