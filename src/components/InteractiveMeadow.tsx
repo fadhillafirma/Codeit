@@ -406,7 +406,12 @@ export function InteractiveMeadow({ heroRef }: InteractiveMeadowProps) {
       className={`ch-meadow${webglReady ? " is-webgl" : ""}`}
       aria-hidden="true"
     >
-      <canvas ref={canvasRef} className="ch-meadow-canvas" />
+      <canvas
+        ref={canvasRef}
+        width={TEX_W}
+        height={TEX_H}
+        className="ch-meadow-canvas"
+      />
     </div>
   );
 }

@@ -82,7 +82,7 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
                 alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website Modern`}
                 width={40}
                 height={32}
-                className="h-8 w-auto object-contain"
+                className="h-8 w-10 object-contain shrink-0"
               />
               <span className="font-display font-bold text-xl text-white">
                 {SITE_CONFIG.brandName}

@@ -206,17 +206,23 @@ export function DeviceShowcase() {
     return () => observer.disconnect();
   }, []);
 
-  // Cycle through the devices until the visitor picks one.
+  // Cycle through the devices after initial page settle until the visitor picks one.
   useEffect(() => {
     if (pickedByUser) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setDevice((current) => {
-        const index = DEVICES.findIndex((d) => d.id === current);
-        return DEVICES[(index + 1) % DEVICES.length].id;
-      });
-    }, ROTATE_MS);
-    return () => window.clearInterval(timer);
+    let timer = 0;
+    const startDelay = window.setTimeout(() => {
+      timer = window.setInterval(() => {
+        setDevice((current) => {
+          const index = DEVICES.findIndex((d) => d.id === current);
+          return DEVICES[(index + 1) % DEVICES.length].id;
+        });
+      }, ROTATE_MS);
+    }, 6500);
+    return () => {
+      window.clearTimeout(startDelay);
+      if (timer) window.clearInterval(timer);
+    };
   }, [pickedByUser]);
 
   const isCompact = stageWidth < COMPACT_WIDTH;

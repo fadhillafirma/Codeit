@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ScrollProgressBar } from "./components/ScrollProgressBar";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
+import { StepsSection } from "./components/StepsSection";
 import { WhatsAppShowcaseSection } from "./components/WhatsAppShowcaseSection";
 import { PortfolioTeaserSection } from "./components/PortfolioTeaserSection";
 import { ServicesSection } from "./components/ServicesSection";
@@ -10,13 +11,7 @@ import { ComparisonSection } from "./components/ComparisonSection";
 import { FaqSection } from "./components/FaqSection";
 import { ClosingCtaFooter } from "./components/ClosingCtaFooter";
 import { FloatingWhatsAppButton } from "./components/FloatingWhatsAppButton";
-
-const StepsSection = lazy(() =>
-  import("./components/StepsSection").then((m) => ({ default: m.StepsSection }))
-);
-const ProjectsPage = lazy(() =>
-  import("./pages/ProjectsPage").then((m) => ({ default: m.ProjectsPage }))
-);
+import { ProjectsPage } from "./pages/ProjectsPage";
 
 type AppRoute = "/" | "/projects" | "not-found";
 
@@ -131,13 +126,7 @@ export default function App() {
 
       {currentPath === "/projects" ? (
         <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 space-y-5 sm:space-y-6 md:space-y-8">
-          <Suspense
-            fallback={
-              <div className="min-h-[60vh] bg-white border border-[#141418]/8 p-8 mt-4" />
-            }
-          >
-            <ProjectsPage onNavigate={navigate} />
-          </Suspense>
+          <ProjectsPage onNavigate={navigate} />
         </main>
       ) : currentPath === "not-found" ? (
         <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-6">
@@ -173,16 +162,7 @@ export default function App() {
         <>
           <HeroSection />
           <main className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-3 sm:pt-4 md:pt-5 space-y-5 sm:space-y-6 md:space-y-8">
-            <Suspense
-              fallback={
-                <div
-                  aria-hidden="true"
-                  className="min-h-[420px] rounded-[24px] md:rounded-[32px] bg-[#6838F5]"
-                />
-              }
-            >
-              <StepsSection />
-            </Suspense>
+            <StepsSection />
             <WhatsAppShowcaseSection />
             <PortfolioTeaserSection onOpenProjects={() => navigate("/projects")} />
             <ServicesSection />

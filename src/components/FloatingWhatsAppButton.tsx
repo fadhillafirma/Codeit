@@ -51,7 +51,7 @@ export function FloatingWhatsAppButton() {
                   alt="Logo CodeIt konsultasi pembuatan website via WhatsApp"
                   width={30}
                   height={24}
-                  className="h-6 w-auto object-contain"
+                  className="h-6 w-[30px] object-contain shrink-0"
                 />
                 <span className="font-display font-bold text-sm">
                   Mulai Chat Cepat

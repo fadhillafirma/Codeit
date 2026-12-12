@@ -47,7 +47,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             alt={`Logo ${SITE_CONFIG.brandName} — Jasa Pembuatan Website`}
             width={44}
             height={36}
-            className="h-8 sm:h-9 w-auto object-contain"
+            className="h-8 w-10 sm:h-9 sm:w-11 object-contain shrink-0"
           />
           <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-[#141418]">
             {SITE_CONFIG.brandName}

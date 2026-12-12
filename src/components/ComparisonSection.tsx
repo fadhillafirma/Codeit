@@ -55,7 +55,7 @@ export function ComparisonSection() {
               alt="Logo CodeIt jasa pembuatan website terima beres"
               width={40}
               height={32}
-              className="h-8 w-auto object-contain"
+              className="h-8 w-10 object-contain shrink-0"
             />
             <h3 className="font-display font-bold text-lg sm:text-xl md:text-2xl text-white">
               Terima Beres di {SITE_CONFIG.brandName}

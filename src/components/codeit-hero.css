@@ -852,6 +852,7 @@
   bottom: -8%;
   width: 104%;
   height: auto;
+  aspect-ratio: 1280 / 388;
   display: block;
   pointer-events: none;
   will-change: transform;
