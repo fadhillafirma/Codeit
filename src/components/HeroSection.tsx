@@ -1,11 +1,13 @@
+import { useRef } from "react";
 import "./codeit-hero.css";
 import { buildWhatsAppUrl, SITE_CONFIG } from "../config/site";
 import { DeviceShowcase, Sparkle } from "./DeviceShowcase";
+import { InteractiveMeadow } from "./InteractiveMeadow";
 
 const NAV_LINKS = [
   { label: "Layanan", target: "paket" },
   { label: "Portofolio", target: "portofolio" },
-  { label: "Harga", target: "paket" },
+  { label: "Kategori Sistem", target: "paket" },
   { label: "Proses", target: "cara-kerja" },
 ];
 
@@ -21,8 +23,10 @@ function handleSectionLink(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
 }
 
 export function HeroSection() {
+  const heroRef = useRef<HTMLElement>(null);
+
   return (
-    <section id="codeit-hero" className="codeit-hero-scope">
+    <section id="codeit-hero" ref={heroRef} className="codeit-hero-scope">
       {/* Background ornaments */}
       <Sparkle className="ch-deco-star-lime" fill="#BDF522" strokeWidth={3} />
       <Sparkle className="ch-deco-star-pink" fill="#FA51A2" strokeWidth={3} />
@@ -70,8 +74,9 @@ export function HeroSection() {
 
       <div className="ch-copy">
         <h1 className="ch-h1">
-          <span className="sr-only">CodeIt — Jasa Pembuatan </span>
-          Website modern untuk bisnis <span className="ch-h1-accent">beda kelas</span>
+          <span className="sr-only">CodeIt — Jasa Pembuatan Website: </span>
+          Saatnya tampil profesional dengan{" "}
+          <span className="ch-h1-accent">website sendiri</span>
         </h1>
         <p className="ch-sub">
           Website profesional untuk UMKM, kantor, dan wedding organizer, langsung
@@ -109,19 +114,11 @@ export function HeroSection() {
             Lihat portofolio →
           </a>
         </div>
-
-        <ul className="ch-facts">
-          {SITE_CONFIG.startingPrice && (
-            <li>Harga mulai {SITE_CONFIG.startingPrice}</li>
-          )}
-          <li className="is-pink">Landing page selesai dalam 3–4 hari</li>
-          <li className="is-orange">Berbasis di Padang</li>
-        </ul>
       </div>
 
       <DeviceShowcase />
 
-      <div className="ch-meadow" aria-hidden="true" />
+      <InteractiveMeadow heroRef={heroRef} />
     </section>
   );
 }

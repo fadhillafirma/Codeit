@@ -32,7 +32,7 @@ export function FloatingWhatsAppButton() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -93,7 +93,7 @@ export function FloatingWhatsAppButton() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Buka menu tanya cepat via WhatsApp"
-        className="inline-flex items-center gap-2 sm:gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_14px_30px_-8px_rgba(20,20,24,0.4)] border border-white/15 cursor-pointer transition-transform active:scale-95"
+        className="inline-flex items-center gap-2 sm:gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-xs sm:text-sm px-3 py-2 sm:px-4 sm:py-3 shadow-[0_14px_30px_-8px_rgba(20,20,24,0.4)] border border-white/15 cursor-pointer transition-transform active:scale-95"
       >
         <span className="w-6 h-6 sm:w-7 sm:h-7 bg-[#B8F226] text-[#141418] inline-flex items-center justify-center">
           <WhatsappLogo size={16} weight="fill" />

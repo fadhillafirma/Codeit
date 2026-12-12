@@ -8,13 +8,19 @@ const DEVICES: { id: Device; label: string }[] = [
   { id: "phone", label: "HP" },
 ];
 
-/** Natural width of each device in px; must match the widths in codeit-hero.css. */
+/** Natural width and height of each device in px; must match codeit-hero.css. */
 const DEVICE_WIDTH: Record<Device, number> = { laptop: 940, tablet: 540, phone: 300 };
+const DEVICE_HEIGHT: Record<Device, number> = { laptop: 598, tablet: 642, phone: 600 };
 
 const ROTATE_MS = 3000;
 const COMPACT_WIDTH = 700;
-/** On small screens the phone shrinks so it ends up about as tall as the tablet. */
-const COMPACT_MAX_SCALE = 0.66;
+const STAGE_FIT_WIDTH = 940;
+/** Max scale per device on narrow mobile screens so tablet & phone stay balanced. */
+const COMPACT_MAX_SCALE: Record<Device, number> = {
+  laptop: 1,
+  tablet: 0.62,
+  phone: 0.66,
+};
 
 const SERVICES = [
   {
@@ -209,8 +215,13 @@ export function DeviceShowcase() {
     return () => window.clearInterval(timer);
   }, [pickedByUser]);
 
-  const maxScale = stageWidth < COMPACT_WIDTH ? COMPACT_MAX_SCALE : 1;
+  const isCompact = stageWidth < COMPACT_WIDTH;
+  const maxScale = isCompact ? COMPACT_MAX_SCALE[device] : 1;
   const scale = Math.min(maxScale, stageWidth / DEVICE_WIDTH[device]);
+  const stageStyle =
+    stageWidth < STAGE_FIT_WIDTH
+      ? { height: `${Math.round(DEVICE_HEIGHT[device] * scale) + 12}px` }
+      : undefined;
 
   return (
     <div className="ch-showcase" data-device={device}>
@@ -230,13 +241,11 @@ export function DeviceShowcase() {
         ))}
       </div>
 
-      <p className="ch-showcase-note">
-        Satu website, rapi di laptop, tablet, dan HP. Coba ganti perangkatnya.
-      </p>
-
+    
       <div
         ref={stageRef}
         className="ch-stage"
+        style={stageStyle}
         role="img"
         aria-label="Contoh website bisnis yang menyesuaikan tampilan di laptop, tablet, dan HP"
       >

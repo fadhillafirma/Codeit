@@ -156,9 +156,9 @@
 
 .ch-h1 {
   font-weight: 800;
-  font-size: clamp(44px, 7vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(32px, 5.5vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
 }
 
 .ch-h1-accent {
@@ -199,37 +199,6 @@
   font-size: 17px;
   text-decoration: underline;
   text-underline-offset: 6px;
-}
-
-.ch-facts {
-  margin-top: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.ch-facts li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ch-facts li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  background: var(--ch-lime);
-}
-
-.ch-facts .is-pink::before {
-  background: var(--ch-pink);
-}
-
-.ch-facts .is-orange::before {
-  background: var(--ch-orange);
 }
 
 /* ---------- Device showcase ---------- */
@@ -338,6 +307,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  transition: height .45s var(--ch-ease);
 }
 
 .ch-device {
@@ -347,6 +317,7 @@
   align-items: center;
   transform-origin: 50% 100%;
   transition: transform .55s var(--ch-ease);
+  pointer-events: none;
 }
 
 .ch-frame {
@@ -882,8 +853,24 @@
   position: relative;
   z-index: 3;
   height: var(--ch-meadow-h);
+  overflow: visible;
   background: url("/images/hero-meadow.webp") center bottom / cover no-repeat;
   pointer-events: none;
+}
+
+.ch-meadow.is-webgl {
+  background-image: none;
+}
+
+.ch-meadow-canvas {
+  position: absolute;
+  left: -2%;
+  bottom: -12%;
+  width: 104%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* ---------- Responsive ---------- */
@@ -910,36 +897,138 @@
 }
 
 @media (max-width: 760px) {
+  .codeit-hero-scope {
+    --ch-meadow-h: max(22vw, 124px);
+  }
+
   .ch-nav-links,
   .ch-deco-ring,
   .ch-deco-disc {
     display: none;
   }
 
-  .ch-nav,
-  .ch-copy {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .ch-nav {
-    gap: 12px;
+    padding: 14px 18px;
+    gap: 10px;
+  }
+
+  .ch-brand {
+    gap: 8px;
+  }
+
+  .ch-logo-img {
+    width: 34px;
+    height: 28px;
+  }
+
+  .ch-brand-name {
+    font-size: 20px;
+  }
+
+  .ch-nav-cta {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 
   .ch-copy {
-    padding-top: 32px;
+    padding: 20px 22px 0;
+    gap: 16px;
+  }
+
+  .ch-h1 {
+    font-size: clamp(28px, 7.6vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
   }
 
   .ch-sub {
-    font-size: 17px;
+    max-width: 34ch;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .ch-actions {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
   }
 
   .ch-btn-wa {
-    padding: 16px 22px;
-    font-size: 16px;
+    padding: 13px 20px;
+    gap: 9px;
+    font-size: 14.5px;
+    box-shadow: 0 0 0 4px rgba(189, 245, 34, 0.24);
+  }
+
+  .ch-btn-wa svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ch-link-portfolio {
+    padding: 6px 8px;
+    font-size: 14.5px;
+  }
+
+  .ch-showcase {
+    margin: 26px auto calc(var(--ch-meadow-h) * -0.34);
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .ch-device-picker {
+    padding: 4px;
+    gap: 3px;
+  }
+
+  .ch-device-picker button {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  .ch-showcase-note {
+    max-width: 34ch;
+    font-size: 13px;
+    line-height: 1.45;
   }
 
   .ch-stage {
-    height: 410px;
+    height: auto;
+  }
+
+  .ch-meadow-canvas {
+    left: -8%;
+    width: 116%;
+    bottom: -10%;
+  }
+}
+
+@media (max-width: 380px) {
+  .ch-nav {
+    padding: 12px 14px;
+  }
+
+  .ch-logo-img {
+    width: 30px;
+    height: 24px;
+  }
+
+  .ch-brand-name {
+    font-size: 18px;
+  }
+
+  .ch-nav-cta {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .ch-copy {
+    padding: 16px 16px 0;
+  }
+
+  .ch-h1-accent {
+    white-space: normal;
   }
 }
