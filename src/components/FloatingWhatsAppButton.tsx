@@ -42,7 +42,7 @@ export function FloatingWhatsAppButton() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="w-[min(290px,calc(100vw-2rem))] rounded-[22px] sm:rounded-[24px] bg-white border border-[#141418]/12 shadow-[0_20px_50px_-12px_rgba(20,20,24,0.28)] p-4 text-[#141418]"
+            className="w-[min(290px,calc(100vw-2rem))] bg-white border border-[#141418]/12 shadow-[0_20px_50px_-12px_rgba(20,20,24,0.28)] p-4 text-[#141418]"
           >
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#141418]/8">
               <div className="flex items-center gap-2">
@@ -60,7 +60,7 @@ export function FloatingWhatsAppButton() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup popup chat"
-                className="w-7 h-7 rounded-full bg-[#F8F8FB] hover:bg-[#EFEFF5] inline-flex items-center justify-center text-[#141418] cursor-pointer"
+                className="w-7 h-7 bg-[#F8F8FB] hover:bg-[#EFEFF5] inline-flex items-center justify-center text-[#141418] cursor-pointer"
               >
                 <X size={14} weight="bold" />
               </button>
@@ -77,7 +77,7 @@ export function FloatingWhatsAppButton() {
                   href={buildWhatsAppUrl(topic.message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 rounded-2xl bg-[#F8F8FB] hover:bg-[#B8F226] px-3.5 py-2.5 text-xs font-semibold text-[#141418] transition-colors"
+                  className="flex items-center justify-between gap-2 bg-[#F8F8FB] hover:bg-[#B8F226] px-3.5 py-2.5 text-xs font-semibold text-[#141418] transition-colors"
                 >
                   <span>{topic.label}</span>
                   <ArrowUpRight size={15} weight="bold" className="shrink-0" />
@@ -93,9 +93,9 @@ export function FloatingWhatsAppButton() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Buka menu tanya cepat via WhatsApp"
-        className="inline-flex items-center gap-2 sm:gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full shadow-[0_14px_30px_-8px_rgba(20,20,24,0.4)] border border-white/15 cursor-pointer transition-transform active:scale-95"
+        className="inline-flex items-center gap-2 sm:gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-[0_14px_30px_-8px_rgba(20,20,24,0.4)] border border-white/15 cursor-pointer transition-transform active:scale-95"
       >
-        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#B8F226] text-[#141418] inline-flex items-center justify-center">
+        <span className="w-6 h-6 sm:w-7 sm:h-7 bg-[#B8F226] text-[#141418] inline-flex items-center justify-center">
           <WhatsappLogo size={16} weight="fill" />
         </span>
         <span className="pr-1">Tanya Cepat</span>

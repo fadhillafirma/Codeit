@@ -17,7 +17,7 @@ export function WhyUsSection() {
   };
 
   return (
-    <section className="rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-14 lg:px-12">
+    <section className="bg-white border border-[#141418]/8 px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-14 lg:px-12">
       <div className="max-w-2xl mx-auto text-center">
         <h2 className="font-display font-bold text-[26px] sm:text-3xl md:text-5xl tracking-tight leading-[1.12] md:leading-[1.1] text-[#141418]">
           Kenapa Pemilik Usaha Suka Website Buatan Kami?
@@ -59,15 +59,15 @@ export function WhyUsSection() {
                 delay: index * 0.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`w-[82vw] max-w-[310px] shrink-0 snap-start rounded-[22px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-[250px] md:w-auto md:max-w-none md:min-h-[270px] ${themeClasses}`}
+              className={`w-[82vw] max-w-[310px] shrink-0 snap-start p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-[250px] md:w-auto md:max-w-none md:min-h-[270px] ${themeClasses}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl ${iconWrapClasses}`}
+                  className={`inline-flex items-center justify-center w-12 h-12 ${iconWrapClasses}`}
                 >
                   {getIcon(card.id)}
                 </span>
-                <span className={`text-xs font-bold px-3 py-1 rounded-full ${badgeClasses}`}>
+                <span className={`text-xs font-bold px-3 py-1 ${badgeClasses}`}>
                   {card.badge}
                 </span>
               </div>

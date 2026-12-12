@@ -14,10 +14,10 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-[#6838F5] text-white px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
+      className="scroll-mt-20 relative bg-[#6838F5] text-white px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
     >
       <div className="max-w-2xl mx-auto text-center">
-        <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] bg-[#141418] text-[#B8F226] px-3.5 py-1.5 rounded-full mb-3.5 sm:mb-4">
+        <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] bg-[#141418] text-[#B8F226] px-3.5 py-1.5 mb-3.5 sm:mb-4">
           Sering Ditanyakan
         </span>
 
@@ -33,28 +33,26 @@ export function FaqSection() {
           return (
             <div
               key={item.id}
-              className="relative bg-white text-[#141418] rounded-[24px] md:rounded-[20px] p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
+              className="relative bg-white text-[#141418] p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
             >
               {/* Signature Top-Right Question Badge */}
-              <motion.span
+              <span
                 aria-hidden="true"
-                animate={reduceMotion ? undefined : { rotate: isOpen ? 18 : 0 }}
-                transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                className="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-[#141418] text-[#B8F226] inline-flex items-center justify-center shadow-md"
+                className="absolute -top-2.5 -right-2.5 w-8 h-8 bg-[#141418] text-[#B8F226] inline-flex items-center justify-center shadow-md"
               >
                 <Question size={17} weight="bold" />
-              </motion.span>
+              </span>
 
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggleItem(item.id)}
-                className="w-full text-left flex items-start justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] rounded-xl"
+                className="w-full text-left flex items-start justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5]"
               >
                 <span className="font-display font-bold text-base md:text-lg leading-snug text-[#141418] pr-2">
                   {item.question}
                 </span>
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#F8F8FB] text-[#141418] shrink-0 mt-0.5">
+                <span className="inline-flex items-center justify-center w-7 h-7 bg-[#F8F8FB] text-[#141418] shrink-0 mt-0.5">
                   {isOpen ? (
                     <Minus size={15} weight="bold" />
                   ) : (

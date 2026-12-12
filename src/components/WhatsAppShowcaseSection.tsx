@@ -23,7 +23,7 @@ export function WhatsAppShowcaseSection() {
     <section
       id="konsultasi-wa"
       ref={sectionRef}
-      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 px-5 py-10 sm:px-8 sm:py-14 md:px-12 md:py-20 overflow-hidden shadow-[0_14px_40px_-20px_rgba(20,20,24,0.12)]"
+      className="scroll-mt-20 relative bg-white border border-[#141418]/8 px-5 py-10 sm:px-8 sm:py-14 md:px-12 md:py-20 overflow-hidden shadow-[0_14px_40px_-20px_rgba(20,20,24,0.12)]"
     >
       {/* Soft curved decorative ribbon in background (inspired by referensi.jpg) */}
       <motion.div
@@ -52,7 +52,7 @@ export function WhatsAppShowcaseSection() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 max-w-2xl mx-auto text-center"
       >
-        <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] bg-[#B8F226] text-[#141418] px-3.5 py-1.5 rounded-full mb-4 sm:mb-5">
+        <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] bg-[#B8F226] text-[#141418] px-3.5 py-1.5 mb-4 sm:mb-5">
           Siap Bantu Bisnismu
         </span>
 
@@ -71,7 +71,7 @@ export function WhatsAppShowcaseSection() {
             href={consultWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm md:text-base px-7 py-3.5 sm:py-4 rounded-full whitespace-nowrap transition-transform active:scale-[0.98] shadow-[0_14px_30px_-10px_rgba(20,20,24,0.35)]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm md:text-base px-7 py-3.5 sm:py-4 whitespace-nowrap transition-transform active:scale-[0.98] shadow-[0_14px_30px_-10px_rgba(20,20,24,0.35)]"
           >
             <WhatsappLogo size={20} weight="fill" className="text-[#B8F226] shrink-0" />
             <span>Chat Us on WhatsApp</span>

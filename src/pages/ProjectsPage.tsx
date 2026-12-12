@@ -43,7 +43,7 @@ function ProjectCard({
         delay: index * 0.06,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group rounded-[22px] sm:rounded-[24px] bg-white border border-[#141418]/8 p-4 sm:p-5 md:p-6 flex flex-col justify-between gap-5 shadow-[0_12px_30px_-18px_rgba(20,20,24,0.12)]"
+      className="group bg-white border border-[#141418]/8 p-4 sm:p-5 md:p-6 flex flex-col justify-between gap-5 shadow-[0_12px_30px_-18px_rgba(20,20,24,0.12)]"
     >
       <div>
         <a
@@ -51,7 +51,7 @@ function ProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Buka website ${project.title}`}
-          className="block rounded-[18px] overflow-hidden bg-[#F8F8FB] border border-[#141418]/12 shadow-[0_10px_24px_-14px_rgba(20,20,24,0.14)]"
+          className="block overflow-hidden bg-[#F8F8FB] border border-[#141418]/12 shadow-[0_10px_24px_-14px_rgba(20,20,24,0.14)]"
         >
           <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white border-b border-[#141418]/8">
             <div className="flex items-center gap-2 min-w-0">
@@ -77,7 +77,7 @@ function ProjectCard({
         </a>
 
         <div className="mt-5">
-          <span className="inline-block text-xs font-bold bg-[#EFEAFF] text-[#6838F5] px-3 py-1 rounded-full mb-3">
+          <span className="inline-block text-xs font-bold bg-[#EFEAFF] text-[#6838F5] px-3 py-1 mb-3">
             {project.category}
           </span>
 
@@ -93,7 +93,7 @@ function ProjectCard({
             {project.highlights.map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#F8F8FB] text-[#141418] border border-[#141418]/10 px-3 py-1.5 rounded-full"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#F8F8FB] text-[#141418] border border-[#141418]/10 px-3 py-1.5"
               >
                 <CheckCircle size={14} weight="fill" className="text-[#6838F5] shrink-0" />
                 <span>{item}</span>
@@ -107,7 +107,7 @@ function ProjectCard({
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98]"
+        className="w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98]"
       >
         <span>Kunjungi Website</span>
         <ArrowUpRight size={17} weight="bold" className="text-[#B8F226] shrink-0" />
@@ -132,10 +132,10 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
       initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className="group rounded-[22px] sm:rounded-[24px] bg-white border border-[#141418]/8 p-4 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center shadow-[0_12px_30px_-18px_rgba(20,20,24,0.12)]"
+      className="group bg-white border border-[#141418]/8 p-4 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center shadow-[0_12px_30px_-18px_rgba(20,20,24,0.12)]"
     >
       <div className="lg:col-span-7 flex flex-col gap-3">
-        <div className="rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#F8F8FB] border border-[#141418]/12 shadow-[0_12px_30px_-14px_rgba(20,20,24,0.16)]">
+        <div className="overflow-hidden bg-[#F8F8FB] border border-[#141418]/12 shadow-[0_12px_30px_-14px_rgba(20,20,24,0.16)]">
           <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-white border-b border-[#141418]/8">
             <a
               href={project.url}
@@ -153,7 +153,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
               <div
                 role="tablist"
                 aria-label={`Pilih tampilan ${project.title}`}
-                className="inline-flex items-center gap-1 bg-[#F8F8FB] p-1 rounded-full border border-[#141418]/8"
+                className="inline-flex items-center gap-1 bg-[#F8F8FB] p-1 border border-[#141418]/8"
               >
                 {slides.map((slide, idx) => {
                   const isActive = idx === activeSlide;
@@ -164,7 +164,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveSlide(idx)}
-                      className={`relative px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                      className={`relative px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                         isActive ? "text-white" : "text-[#4A4A5A] hover:text-[#141418]"
                       }`}
                     >
@@ -172,7 +172,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
                         <motion.span
                           layoutId={`fth-tab-${project.id}`}
                           transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 rounded-full bg-[#141418]"
+                          className="absolute inset-0 bg-[#141418]"
                         />
                       )}
                       <span className="relative z-10">{slide.label}</span>
@@ -201,7 +201,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
       </div>
 
       <div className="lg:col-span-5 flex flex-col items-start">
-        <span className="inline-block text-xs font-bold bg-[#EFEAFF] text-[#6838F5] px-3 py-1 rounded-full mb-3.5">
+        <span className="inline-block text-xs font-bold bg-[#EFEAFF] text-[#6838F5] px-3 py-1 mb-3.5">
           {project.category}
         </span>
 
@@ -217,7 +217,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
           {project.highlights.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#F8F8FB] text-[#141418] border border-[#141418]/10 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#F8F8FB] text-[#141418] border border-[#141418]/10 px-3 py-1.5"
             >
               <CheckCircle size={14} weight="fill" className="text-[#6838F5] shrink-0" />
               <span>{item}</span>
@@ -229,7 +229,7 @@ function FeaturedProjectCard({ project }: { project: PortfolioProject }) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98]"
+          className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98]"
         >
           <span>Kunjungi Website</span>
           <ArrowUpRight size={17} weight="bold" className="text-[#B8F226] shrink-0" />
@@ -266,12 +266,12 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
   return (
     <div className="pt-3 sm:pt-4 space-y-6 sm:space-y-8">
       {/* Minimalist White Page Header Banner */}
-      <section className="rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 p-5 sm:p-8 md:p-10 lg:p-12 shadow-[0_12px_36px_-22px_rgba(20,20,24,0.12)]">
+      <section className="bg-white border border-[#141418]/8 p-5 sm:p-8 md:p-10 lg:p-12 shadow-[0_12px_36px_-22px_rgba(20,20,24,0.12)]">
         <div>
           <button
             type="button"
             onClick={() => onNavigate("/")}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-[#F8F8FB] hover:bg-[#EFEFF5] text-[#141418] border border-[#141418]/10 px-4 py-2 rounded-full transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold bg-[#F8F8FB] hover:bg-[#EFEFF5] text-[#141418] border border-[#141418]/10 px-4 py-2 transition-colors cursor-pointer"
           >
             <ArrowLeft size={15} weight="bold" />
             <span>Kembali ke Beranda</span>
@@ -301,7 +301,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(tab.value)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`relative px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
                       ? "text-[#B8F226]"
                       : "bg-[#F8F8FB] hover:bg-[#EFEFF5] text-[#4A4A5A] hover:text-[#141418] border border-[#141418]/8"
@@ -311,7 +311,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
                     <motion.span
                       layoutId="projects-filter-tab"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[#141418]"
+                      className="absolute inset-0 bg-[#141418]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -347,10 +347,10 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45 }}
-            className="rounded-[22px] sm:rounded-[24px] bg-[#B8F226] text-[#141418] p-5 sm:p-6 md:p-7 flex flex-col justify-between"
+            className="bg-[#B8F226] text-[#141418] p-5 sm:p-6 md:p-7 flex flex-col justify-between"
           >
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#141418] text-white px-3 py-1 rounded-full mb-4">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-[#141418] text-white px-3 py-1 mb-4">
                 <Sparkle size={13} weight="fill" className="text-[#B8F226]" />
                 <span>Demo &amp; Konsep</span>
               </span>
@@ -369,7 +369,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               href={sampleDesignWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-5 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98]"
+              className="mt-6 w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-5 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98]"
             >
               <WhatsappLogo size={18} weight="fill" className="text-[#B8F226] shrink-0" />
               <span>Tanya Contoh Desain</span>
@@ -382,10 +382,10 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-[22px] sm:rounded-[24px] bg-[#141418] text-white p-5 sm:p-6 md:p-7 flex flex-col justify-between"
+            className="bg-[#141418] text-white p-5 sm:p-6 md:p-7 flex flex-col justify-between"
           >
             <div>
-              <span className="inline-block text-xs font-bold bg-white/12 text-[#B8F226] px-3 py-1 rounded-full mb-4">
+              <span className="inline-block text-xs font-bold bg-white/12 text-[#B8F226] px-3 py-1 mb-4">
                 Giliran Bisnismu
               </span>
 
@@ -403,7 +403,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               href={startProjectWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#B8F226] hover:bg-[#C6FA43] text-[#141418] font-bold text-sm px-5 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98]"
+              className="mt-6 w-full sm:w-auto sm:self-start inline-flex items-center justify-center gap-2 bg-[#B8F226] hover:bg-[#C6FA43] text-[#141418] font-bold text-sm px-5 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98]"
             >
               <WhatsappLogo size={18} weight="fill" className="shrink-0" />
               <span>Mulai Proyekmu</span>

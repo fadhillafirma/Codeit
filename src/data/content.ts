@@ -292,7 +292,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "profil",
     url: "https://www.galapagos.id/",
     displayUrl: "galapagos.id",
-    image: "/images/portfolio-galapagos.png",
+    image: "/images/portfolio-galapagos.jpg",
     imageAlt:
       "Tampilan halaman utama website Perkumpulan Galapagos - Dari Ranah Minang untuk Bumi Sejak 1986",
     summary:

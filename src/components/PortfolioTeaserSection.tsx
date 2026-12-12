@@ -12,7 +12,7 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
   return (
     <section
       id="portofolio"
-      className="scroll-mt-20 rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 p-5 sm:p-7 md:p-8 lg:p-10 shadow-[0_14px_40px_-20px_rgba(20,20,24,0.1)]"
+      className="scroll-mt-20 bg-white border border-[#141418]/8 p-5 sm:p-7 md:p-8 lg:p-10 shadow-[0_14px_40px_-20px_rgba(20,20,24,0.1)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Copy & Button to /projects */}
@@ -35,7 +35,7 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
           <button
             type="button"
             onClick={onOpenProjects}
-            className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98] cursor-pointer"
+            className="mt-5 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141418] hover:bg-[#26262E] text-white font-semibold text-sm px-6 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98] cursor-pointer"
           >
             <span>Lihat Halaman Project</span>
             <ArrowRight size={16} weight="bold" className="text-[#B8F226] shrink-0" />
@@ -54,9 +54,9 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.4, delay: index * 0.06 }}
-                className="group w-[68vw] max-w-[230px] shrink-0 snap-start md:w-auto md:max-w-none text-left rounded-[18px] bg-[#F8F8FB] hover:bg-[#EFEAFF] border border-[#141418]/8 p-2.5 transition-colors cursor-pointer"
+                className="group w-[68vw] max-w-[230px] shrink-0 snap-start md:w-auto md:max-w-none text-left bg-[#F8F8FB] hover:bg-[#EFEAFF] border border-[#141418]/8 p-2.5 transition-colors cursor-pointer"
               >
-                <div className="aspect-[16/10] rounded-xl overflow-hidden bg-white border border-[#141418]/10">
+                <div className="aspect-[16/10] overflow-hidden bg-white border border-[#141418]/10">
                   <img
                     src={project.image}
                     alt={project.imageAlt}

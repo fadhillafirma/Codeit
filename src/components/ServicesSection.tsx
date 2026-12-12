@@ -29,15 +29,15 @@ export function ServicesSection() {
           </p>
 
           <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 rounded-full text-xs font-semibold text-[#141418]">
+            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 text-xs font-semibold text-[#141418]">
               <ShieldCheck size={16} weight="duotone" className="text-[#6838F5]" />
               Terima Beres
             </span>
-            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 rounded-full text-xs font-semibold text-[#141418]">
+            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 text-xs font-semibold text-[#141418]">
               <Handshake size={16} weight="duotone" className="text-[#FF56A8]" />
               Fleksibel Sesuai Kebutuhan
             </span>
-            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 rounded-full text-xs font-semibold text-[#141418]">
+            <span className="inline-flex items-center gap-1.5 bg-white border border-[#141418]/10 px-3.5 py-2 text-xs font-semibold text-[#141418]">
               <DeviceMobile size={16} weight="duotone" className="text-[#FF8A1E]" />
               Ramah Layar HP
             </span>
@@ -101,11 +101,11 @@ export function ServicesSection() {
                   delay: index * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`w-[84vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none rounded-[22px] sm:rounded-[24px] border p-5 sm:p-6 md:p-7 shadow-[0_14px_34px_-18px_rgba(20,20,24,0.16)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1 ${cardColors}`}
+                className={`w-[84vw] max-w-[320px] shrink-0 snap-start md:w-auto md:max-w-none border p-5 sm:p-6 md:p-7 shadow-[0_14px_34px_-18px_rgba(20,20,24,0.16)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1 ${cardColors}`}
               >
                 <div>
                   <span
-                    className={`inline-block text-xs font-bold px-3 py-1 rounded-full mb-4 ${badgeClasses}`}
+                    className={`inline-block text-xs font-bold px-3 py-1 mb-4 ${badgeClasses}`}
                   >
                     {pkg.note}
                   </span>
@@ -145,7 +145,7 @@ export function ServicesSection() {
                   href={buildWhatsAppUrl(pkg.waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-6 w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-5 py-3.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98] ${ctaClasses}`}
+                  className={`mt-6 w-full inline-flex items-center justify-center gap-2 font-semibold text-sm px-5 py-3.5 whitespace-nowrap transition-transform active:scale-[0.98] ${ctaClasses}`}
                 >
                   <WhatsappLogo size={18} weight="fill" className={waIconColor} />
                   <span>Tanya Layanan Ini</span>

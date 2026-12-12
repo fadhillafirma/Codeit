@@ -40,7 +40,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, "/")}
-          className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] rounded-xl pr-1"
+          className="flex items-center gap-2 sm:gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6838F5] pr-1"
         >
           <img
             src="/logo.png"
@@ -80,7 +80,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#141418] hover:bg-[#26262E] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full whitespace-nowrap transition-transform active:scale-[0.98] shadow-sm"
+            className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#141418] hover:bg-[#26262E] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 whitespace-nowrap transition-transform active:scale-[0.98] shadow-sm"
           >
             <WhatsappLogo size={17} weight="fill" className="text-[#B8F226] shrink-0" />
             <span className="sm:hidden">Chat WA</span>
@@ -92,7 +92,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-[#141418]/10 text-[#141418] active:scale-95 transition-transform"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-white border border-[#141418]/10 text-[#141418] active:scale-95 transition-transform"
           >
             {mobileOpen ? <X size={19} weight="bold" /> : <List size={19} weight="bold" />}
           </button>
@@ -118,7 +118,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   key={item.label}
                   href={href}
                   onClick={(e) => handleLinkClick(e, item.path, item.hash)}
-                  className={`px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${isActive
+                  className={`px-4 py-3 text-base font-semibold transition-colors ${isActive
                     ? "bg-[#EFEAFF] text-[#6838F5]"
                     : "text-[#141418] hover:bg-[#F8F8FB]"
                     }`}
@@ -132,7 +132,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 bg-[#141418] text-white text-sm font-semibold px-5 py-3.5 rounded-full"
+              className="mt-2 inline-flex items-center justify-center gap-2 bg-[#141418] text-white text-sm font-semibold px-5 py-3.5"
             >
               <WhatsappLogo size={18} weight="fill" className="text-[#B8F226] shrink-0" />
               <span>Chat WhatsApp Sekarang</span>

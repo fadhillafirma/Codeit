@@ -6,6 +6,8 @@ export const SITE_CONFIG = {
   email: "justusecodeit@gmail.com",
   instagram: "@usecodeit",
   workingHours: "Senin - Sabtu, 09.00 - 20.00 WIB",
+  /** Harga awal di hero, mis. "Rp1,5 juta". Selama kosong, poin harga tidak ditampilkan. */
+  startingPrice: "" as string,
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

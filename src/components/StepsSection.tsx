@@ -49,7 +49,7 @@ export function StepsSection() {
     <section
       id="cara-kerja"
       ref={sectionRef}
-      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-[#6838F5] text-white px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
+      className="scroll-mt-20 relative bg-[#6838F5] text-white px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
     >
       {/* Subtle decorative floating shapes matching colourpalette */}
       <div
@@ -77,19 +77,19 @@ export function StepsSection() {
         {PROCESS_STEPS.map((step, index) => (
           <article
             key={step.id}
-            className="step-card w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-white text-[#141418] rounded-[20px] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
+            className="step-card w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-white text-[#141418] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#B8F226] text-[#141418] font-display font-bold text-sm">
+                <span className="inline-flex items-center justify-center w-8 h-8 bg-[#B8F226] text-[#141418] font-display font-bold text-sm">
                   {index + 1}
                 </span>
-                <span className="text-xs font-semibold text-[#4A4A5A] bg-[#F8F8FB] px-3 py-1 rounded-full border border-[#141418]/6">
+                <span className="text-xs font-semibold text-[#4A4A5A] bg-[#F8F8FB] px-3 py-1 border border-[#141418]/6">
                   {step.tag}
                 </span>
               </div>
 
-              <div className="rounded-2xl overflow-hidden bg-white border border-[#141418]/6 aspect-[16/10] sm:aspect-[4/3] mb-4 sm:mb-5">
+              <div className="overflow-hidden bg-white border border-[#141418]/6 aspect-[16/10] sm:aspect-[4/3] mb-4 sm:mb-5">
                 <img
                   src={step.image}
                   alt={step.imageAlt}
