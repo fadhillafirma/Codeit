@@ -225,7 +225,7 @@
   position: relative;
   z-index: 2;
   max-width: 1088px;
-  margin: 48px auto calc(var(--ch-meadow-h) * -0.505);
+  margin: 48px auto calc(var(--ch-meadow-h) * -0.62);
   padding: 0 24px;
   display: flex;
   flex-direction: column;
@@ -865,7 +865,7 @@
 .ch-meadow-canvas {
   position: absolute;
   left: -2%;
-  bottom: -12%;
+  bottom: -8%;
   width: 104%;
   height: auto;
   display: block;
@@ -898,7 +898,7 @@
 
 @media (max-width: 760px) {
   .codeit-hero-scope {
-    --ch-meadow-h: max(22vw, 124px);
+    --ch-meadow-h: max(28vw, 148px);
   }
 
   .ch-nav-links,
@@ -972,7 +972,7 @@
   }
 
   .ch-showcase {
-    margin: 26px auto calc(var(--ch-meadow-h) * -0.34);
+    margin: 24px auto calc(var(--ch-meadow-h) * -0.58);
     padding: 0 16px;
     gap: 12px;
   }
@@ -999,9 +999,9 @@
   }
 
   .ch-meadow-canvas {
-    left: -8%;
-    width: 116%;
-    bottom: -10%;
+    left: -14%;
+    width: 128%;
+    bottom: -8%;
   }
 }
 
