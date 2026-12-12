@@ -12,7 +12,7 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
   return (
     <section
       id="portofolio"
-      className="scroll-mt-20 bg-white border border-[#141418]/8 p-5 sm:p-7 md:p-8 lg:p-10 shadow-[0_14px_40px_-20px_rgba(20,20,24,0.1)]"
+      className="scroll-mt-20 rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 p-5 sm:p-7 md:p-8 lg:p-10 shadow-[0_14px_40px_-20px_rgba(20,20,24,0.1)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Copy & Button to /projects */}
@@ -44,7 +44,7 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
 
         {/* Right Compact 3-Item Strip */}
         <div className="lg:col-span-7">
-          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-2 px-2 gap-3 pb-1 md:grid md:grid-cols-3 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+          <div className="flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-2 px-2 gap-3 py-1 md:grid md:grid-cols-3 md:overflow-visible md:mx-0 md:px-0 md:py-0">
             {PORTFOLIO_PROJECTS.map((project, index) => (
               <motion.button
                 key={project.id}
@@ -54,9 +54,9 @@ export function PortfolioTeaserSection({ onOpenProjects }: PortfolioTeaserSectio
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.4, delay: index * 0.06 }}
-                className="group w-[68vw] max-w-[230px] shrink-0 snap-start md:w-auto md:max-w-none text-left bg-[#F8F8FB] hover:bg-[#EFEAFF] border border-[#141418]/8 p-2.5 transition-colors cursor-pointer"
+                className="group w-[68vw] max-w-[230px] shrink-0 snap-start md:w-auto md:max-w-none text-left rounded-[18px] bg-[#F8F8FB] hover:bg-[#EFEAFF] border border-[#141418]/8 p-2.5 transition-colors cursor-pointer"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-white border border-[#141418]/10">
+                <div className="aspect-[16/10] rounded-xl overflow-hidden bg-white border border-[#141418]/10">
                   <img
                     src={project.image}
                     alt={project.imageAlt}

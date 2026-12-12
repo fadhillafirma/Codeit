@@ -712,22 +712,7 @@
   transform: translateX(40px) scale(.9);
 }
 
-.ch-showcase:not([data-device="laptop"]) .ch-card-chat {
-  opacity: 1;
-  transform: none;
-}
-
-.ch-showcase:not([data-device="laptop"]) .ch-card-speed {
-  opacity: 1;
-  transform: none;
-}
-
-[data-device="phone"] .ch-card-google {
-  opacity: 1;
-  transform: none;
-}
-
-[data-device="phone"] .ch-card-checks {
+.ch-showcase[data-device="phone"] .ch-card {
   opacity: 1;
   transform: none;
 }
@@ -874,12 +859,50 @@
 }
 
 /* ---------- Responsive ---------- */
-/* The floating cards need the full stage width next to the device. */
 @media (max-width: 1080px) {
-  .ch-card,
   .ch-deco-star-lime,
   .ch-deco-star-pink {
     display: none;
+  }
+
+  .ch-card {
+    z-index: 4;
+    width: 176px;
+    padding: 11px 12px;
+    box-shadow: 4px 4px 0 var(--ch-ink);
+    pointer-events: none;
+  }
+
+  .ch-card-chat,
+  .ch-card-google {
+    left: 6px;
+    right: auto;
+  }
+
+  .ch-card-speed,
+  .ch-card-checks {
+    right: 6px;
+    left: auto;
+  }
+
+  .ch-card-chat {
+    top: 20px;
+    transform: translateX(-24px) scale(.92);
+  }
+
+  .ch-card-speed {
+    top: 46px;
+    transform: translateX(24px) scale(.92);
+  }
+
+  .ch-card-google {
+    top: 235px;
+    transform: translateX(-24px) scale(.92);
+  }
+
+  .ch-card-checks {
+    top: 225px;
+    transform: translateX(24px) scale(.92);
   }
 
   /* Keep the ornaments clear of the centred copy. */
@@ -998,6 +1021,113 @@
     height: auto;
   }
 
+  .ch-card {
+    width: 126px;
+    padding: 8px 9px;
+    border-width: 1.5px;
+    box-shadow: 3px 3px 0 var(--ch-ink);
+  }
+
+  .ch-card-chat,
+  .ch-card-google {
+    left: 0;
+  }
+
+  .ch-card-speed,
+  .ch-card-checks {
+    right: 0;
+  }
+
+  .ch-card-chat {
+    top: 8px;
+  }
+
+  .ch-card-speed {
+    top: 30px;
+  }
+
+  .ch-card-google {
+    top: 184px;
+  }
+
+  .ch-card-checks {
+    top: 196px;
+  }
+
+  .ch-card-title {
+    margin-bottom: 5px;
+    font-size: 10.5px;
+  }
+
+  .ch-card-foot {
+    display: none;
+  }
+
+  .ch-card-chat-head {
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+
+  .ch-card-chat-head span {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ch-card-chat-head svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .ch-card-bubble {
+    padding: 5px 7px;
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+
+  .ch-speed-row {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .ch-speed-score {
+    width: 38px;
+    height: 38px;
+    border-width: 4px;
+    font-size: 14px;
+  }
+
+  .ch-speed-text {
+    flex: 1 1 auto;
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  .ch-google-result {
+    padding: 5px 7px;
+    font-size: 9px;
+  }
+
+  .ch-google-result p:nth-child(2) {
+    font-size: 10.5px;
+  }
+
+  .ch-check-row {
+    gap: 5px;
+    padding: 2px 0;
+    font-size: 9.5px;
+  }
+
+  .ch-check-row span {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ch-check-row svg {
+    width: 9px;
+    height: 9px;
+  }
+
   .ch-meadow-canvas {
     left: -14%;
     width: 128%;
@@ -1006,6 +1136,10 @@
 }
 
 @media (max-width: 380px) {
+  .ch-card {
+    width: 112px;
+    padding: 7px 8px;
+  }
   .ch-nav {
     padding: 12px 14px;
   }

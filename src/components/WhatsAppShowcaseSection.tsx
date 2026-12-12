@@ -23,7 +23,7 @@ export function WhatsAppShowcaseSection() {
     <section
       id="konsultasi-wa"
       ref={sectionRef}
-      className="scroll-mt-20 relative bg-white border border-[#141418]/8 px-5 py-10 sm:px-8 sm:py-14 md:px-12 md:py-20 overflow-hidden shadow-[0_14px_40px_-20px_rgba(20,20,24,0.12)]"
+      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 px-5 py-10 sm:px-8 sm:py-14 md:px-12 md:py-20 overflow-hidden shadow-[0_14px_40px_-20px_rgba(20,20,24,0.12)]"
     >
       {/* Soft curved decorative ribbon in background (inspired by referensi.jpg) */}
       <motion.div

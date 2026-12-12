@@ -33,6 +33,7 @@ export function StepsSection() {
           duration: 0.7,
           stagger: 0.14,
           ease: "back.out(1.35)",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 85%",
@@ -49,7 +50,7 @@ export function StepsSection() {
     <section
       id="cara-kerja"
       ref={sectionRef}
-      className="scroll-mt-20 relative bg-[#6838F5] text-white px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
+      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-[#6838F5] text-white px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
     >
       {/* Subtle decorative floating shapes matching colourpalette */}
       <div
@@ -73,11 +74,11 @@ export function StepsSection() {
       </div>
 
       {/* 3 Step Cards (Horizontal Snap Carousel on Mobile, 3-Col Grid on Desktop) */}
-      <div className="relative z-10 mt-7 sm:mt-10 md:mt-12 flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+      <div className="relative z-10 mt-7 sm:mt-10 md:mt-12 flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 py-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:py-0">
         {PROCESS_STEPS.map((step, index) => (
           <article
             key={step.id}
-            className="step-card w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-white text-[#141418] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
+            className="step-card w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-white text-[#141418] rounded-[20px] p-4 sm:p-5 md:p-6 shadow-[0_18px_40px_-14px_rgba(20,20,24,0.22)] flex flex-col justify-between transition-transform duration-300 md:hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
@@ -89,7 +90,7 @@ export function StepsSection() {
                 </span>
               </div>
 
-              <div className="overflow-hidden bg-white border border-[#141418]/6 aspect-[16/10] sm:aspect-[4/3] mb-4 sm:mb-5">
+              <div className="rounded-2xl overflow-hidden bg-white border border-[#141418]/6 aspect-[16/10] sm:aspect-[4/3] mb-4 sm:mb-5">
                 <img
                   src={step.image}
                   alt={step.imageAlt}

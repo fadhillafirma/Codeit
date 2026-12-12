@@ -17,7 +17,7 @@ export function WhyUsSection() {
   };
 
   return (
-    <section className="bg-white border border-[#141418]/8 px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-14 lg:px-12">
+    <section className="rounded-[24px] md:rounded-[32px] bg-white border border-[#141418]/8 px-4 py-9 sm:px-6 sm:py-12 md:px-10 md:py-14 lg:px-12">
       <div className="max-w-2xl mx-auto text-center">
         <h2 className="font-display font-bold text-[26px] sm:text-3xl md:text-5xl tracking-tight leading-[1.12] md:leading-[1.1] text-[#141418]">
           Kenapa Pemilik Usaha Suka Website Buatan Kami?
@@ -28,7 +28,7 @@ export function WhyUsSection() {
         </p>
       </div>
 
-      <div className="mt-7 sm:mt-10 flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+      <div className="mt-7 sm:mt-10 flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 gap-3.5 py-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:py-0">
         {WHY_CARDS.map((card, index) => {
           const themeClasses =
             card.theme === "pink"
@@ -53,13 +53,12 @@ export function WhyUsSection() {
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
-              whileHover={reduceMotion ? undefined : { y: -6, transition: { type: "spring", stiffness: 280, damping: 20 } }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className={`w-[82vw] max-w-[310px] shrink-0 snap-start p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-[250px] md:w-auto md:max-w-none md:min-h-[270px] ${themeClasses}`}
+              className={`w-[82vw] max-w-[310px] shrink-0 snap-start rounded-[22px] sm:rounded-[24px] p-5 sm:p-6 md:p-7 flex flex-col justify-between min-h-[250px] md:w-auto md:max-w-none md:min-h-[270px] transition-transform duration-300 md:hover:-translate-y-1.5 ${themeClasses}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span

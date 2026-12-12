@@ -23,7 +23,7 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
   );
 
   return (
-    <footer className="mt-6 sm:mt-8 md:mt-10 bg-[#141418] text-white overflow-hidden">
+    <footer className="mt-6 sm:mt-8 md:mt-10 bg-[#141418] text-white rounded-t-[24px] sm:rounded-t-[28px] md:rounded-t-[40px] overflow-hidden">
       <div className="w-full px-3 sm:px-4 md:px-5 lg:px-6 pt-8 sm:pt-10 md:pt-14">
         {/* Closing Dark CTA Banner */}
         <motion.div
@@ -31,7 +31,7 @@ export function ClosingCtaFooter({ onNavigate }: ClosingCtaFooterProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[#1E1E26] border border-white/10 p-5 sm:p-7 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
+          className="rounded-[22px] sm:rounded-[24px] md:rounded-[32px] bg-[#1E1E26] border border-white/10 p-5 sm:p-7 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center"
         >
           <div className="lg:col-span-7">
             <h2 className="font-display font-bold text-[26px] sm:text-3xl md:text-5xl leading-[1.12] md:leading-[1.08] tracking-tight text-white">

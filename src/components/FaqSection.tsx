@@ -14,7 +14,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 relative bg-[#6838F5] text-white px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
+      className="scroll-mt-20 relative rounded-[24px] md:rounded-[32px] bg-[#6838F5] text-white px-4 py-10 sm:px-6 sm:py-12 md:px-10 md:py-16 lg:px-12 overflow-hidden"
     >
       <div className="max-w-2xl mx-auto text-center">
         <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] bg-[#141418] text-[#B8F226] px-3.5 py-1.5 mb-3.5 sm:mb-4">
@@ -33,7 +33,7 @@ export function FaqSection() {
           return (
             <div
               key={item.id}
-              className="relative bg-white text-[#141418] p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
+              className="relative rounded-[20px] bg-white text-[#141418] p-5 md:p-6 shadow-[0_14px_30px_-14px_rgba(20,20,24,0.25)]"
             >
               {/* Signature Top-Right Question Badge */}
               <span
