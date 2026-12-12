@@ -79,9 +79,8 @@ export function HeroSection() {
           <span className="ch-h1-accent">website sendiri</span>
         </h1>
         <p className="ch-sub">
-          Solusi website untuk berbagai jenis usaha, portofolio, maupun layanan jasa, 
-          
-          aku maukami urus dari nol sampai online.
+          Solusi website untuk berbagai jenis usaha, portofolio, maupun layanan jasa,{" "}
+          kami urus dari nol sampai online.
         </p>
 
         <div className="ch-actions">
